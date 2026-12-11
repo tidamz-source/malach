@@ -181,21 +181,28 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <div class="ctr"><span class="nm"><button class="i" data-i="fleches" data-inv="fleches">Flèches</button></span><button class="pm" data-k="fl" data-d="-1" aria-label="Retirer une flèche">−</button><input id="c-fl" data-k="fl" type="number" inputmode="numeric" min="0" aria-label="Flèches"><button class="pm" data-k="fl" data-d="1" aria-label="Ajouter une flèche">+</button></div>
 <div class="ctr"><span class="nm"><button class="i" data-i="potion" data-inv="potion">Potion de soins (2d4 + 8)</button></span><button class="pm" data-k="pot" data-d="-1" aria-label="Retirer une potion">−</button><input id="c-pot" data-k="pot" type="number" inputmode="numeric" min="0" aria-label="Potions de soins"><button class="pm" data-k="pot" data-d="1" aria-label="Ajouter une potion">+</button></div>
 </div>
-<div class="sub">Objet magique harmonisé</div>
-<div class="tags grp"><button class="i pro" data-i="ecaille" data-inv="ecaille">Écaille d'Ankheg</button></div>
-<div class="sub">Équipement</div>
-<div class="grp">
-<div class="tags" id="eqtags">
-<button class="i" data-i="arccourt" data-inv="arccourt">Arc court</button><button class="i" data-i="cape" data-inv="cape">Cape feuille d'ombres</button><button class="i" data-i="baguette" data-inv="baguette">Baguette lune</button><button class="i" data-i="carto" data-inv="carto">Outils de cartographe</button><button class="i" data-i="couchage" data-inv="couchage">Sac de couchage</button><button class="i" data-i="tente" data-inv="tente">Tente</button>
-</div>
 <style>
 #of{display:flex;flex-direction:column;gap:8px;margin-top:10px;background:var(--deep);border-radius:14px;padding:12px}
 #of input{width:100%;font:16px 'Work Sans',system-ui,sans-serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 #of input:focus-visible{outline:2px solid var(--hi)}
 #of .r{display:flex;gap:8px;flex-wrap:wrap}
 #of label{font-size:13px;color:var(--mute)}
+.zone{min-height:44px;border-radius:12px;padding:3px;margin:0 -3px;border:1.5px dashed transparent;transition:border-color .15s,background .15s}
+.zone:empty::before{content:'Glisse un objet ici';color:var(--mute);font-size:13.5px;padding:10px 8px}
+.zone:empty{border-color:var(--line)}
+#inv.drag .zone{border-color:var(--line)}
+#inv .zone.over{border-color:var(--hi);background:#25392d}
+.zone button.i{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.zone button.i.lift{opacity:.35}
+#ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.06);background:var(--moss);color:#15231b;font:600 14.5px 'Work Sans',system-ui,sans-serif;border-radius:10px;padding:6px 10px;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 </style>
-<div class="tags grp" id="ol" style="margin-top:8px"></div>
+<div class="sub">Objet magique harmonisé</div>
+<div class="tags zone" data-cat="harm"><button class="i pro" data-i="ecaille" data-inv="ecaille">Écaille d'Ankheg</button></div>
+<div class="sub">Objets de quête</div>
+<div class="tags zone" data-cat="quete"></div>
+<div class="sub">Équipement</div>
+<div class="tags zone" data-cat="equip">
+<button class="i" data-i="arccourt" data-inv="arccourt">Arc court</button><button class="i" data-i="cape" data-inv="cape">Cape feuille d'ombres</button><button class="i" data-i="baguette" data-inv="baguette">Baguette lune</button><button class="i" data-i="carto" data-inv="carto">Outils de cartographe</button><button class="i" data-i="couchage" data-inv="couchage">Sac de couchage</button><button class="i" data-i="tente" data-inv="tente">Tente</button>
 </div>
 <button class="btn" id="oadd" style="margin-top:10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter un objet</button>
 <form id="of" hidden>
@@ -203,7 +210,7 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <label for="onote">Description (facultatif)</label><textarea id="onote" rows="3" placeholder="Ex. : trouvée dans la crypte, brille la nuit" style="width:100%;font:16px/1.5 'Work Sans',system-ui,sans-serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical"></textarea>
 <div class="r"><button class="btn main" type="submit">Ajouter</button><button class="btn" type="button" id="ocancel">Annuler</button></div>
 </form>
-<p class="note">Touche un objet pour ouvrir sa fiche. L'inventaire est enregistré sur cet appareil.</p>
+<p class="note">Touche un objet pour ouvrir sa fiche. Maintiens-le appuyé pour le glisser dans une autre rubrique. L'inventaire est enregistré sur cet appareil.</p>
 </section>
 </div>
 
@@ -411,6 +418,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.pm');if(!
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in DEF))return;inv[k]=clamp(k,e.target.value);save();show();});
 const sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
 let last=null;
+function addMove(key){const sb=document.getElementById('sb');const cur=window.malachCat?window.malachCat(key):'';const w=document.createElement('div');w.style.marginTop='18px';w.innerHTML='<div class="lbl" style="margin-bottom:6px">Ranger dans</div><div style="display:flex;gap:6px;flex-wrap:wrap"></div>';const row=w.lastChild;
+[['harm','Objet harmonisé'],['quete','Objet de quête'],['equip','Équipement']].forEach(([c,l])=>{const b=document.createElement('button');b.className='btn'+(c===cur?' main':'');b.textContent=l;b.setAttribute('aria-pressed',String(c===cur));if(c===cur)b.disabled=true;
+b.addEventListener('click',()=>{window.malachMove(key,c);const nb=document.querySelector(`#inv .zone [data-inv="${CSS.escape(key)}"]`);if(nb)open(nb.dataset.i,nb);});row.appendChild(b);});sb.appendChild(w);}
 function addEdit(id){const sb=document.getElementById('sb');const e=document.createElement('button');e.className='btn';e.style.margin='18px 8px 0 0';e.textContent='Modifier';
 e.addEventListener('click',()=>{const o=window.malachGet&&window.malachGet(id);if(!o)return;
 sb.innerHTML=`<form id="oedit" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><label for="en" style="font-size:13px;color:var(--mute)">Nom</label><input id="en" required style="font:600 18px 'Fraunces',Georgia,serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px"><label for="ed" style="font-size:13px;color:var(--mute)">Description</label><textarea id="ed" rows="6" style="font:16px/1.5 'Work Sans',system-ui,sans-serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn main" type="submit">Enregistrer</button><button class="btn" type="button" id="ecancel">Annuler</button></div></form>`;
@@ -421,7 +431,7 @@ document.getElementById('oedit').addEventListener('submit',ev=>{ev.preventDefaul
 sb.appendChild(e);}
 function addRemove(key){const r=document.createElement('button');r.className='btn warn';r.style.marginTop='18px';r.textContent="Retirer de l'inventaire";r.addEventListener('click',()=>{if(!r.classList.contains('sure')){r.classList.add('sure');r.textContent='Confirmer le retrait';return;}if(window.malachRemove)window.malachRemove(key);close();});document.getElementById('sb').appendChild(r);}
 function open(id,btn){const d=I[id]||(btn.dataset.obj&&window.malachObj?window.malachObj(btn.dataset.obj):null);if(!d)return;
-document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];if(btn.dataset.obj)addEdit(btn.dataset.obj);if(btn.dataset.inv)addRemove(btn.dataset.inv);
+document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];if(btn.dataset.inv&&btn.closest('.zone'))addMove(btn.dataset.inv);if(btn.dataset.obj)addEdit(btn.dataset.obj);if(btn.dataset.inv)addRemove(btn.dataset.inv);
 document.querySelectorAll('button.i.on').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 if(!sheet.classList.contains('open'))last=btn;
 sheet.classList.add('open');veil.classList.add('open');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;document.getElementById('x').focus();}
@@ -440,20 +450,29 @@ pic.addEventListener('click',lopen);lb.addEventListener('click',lclose);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))lclose();});
 }
 {
-const OK='malach-objets',RK='malach-retires';let objs=[],ret=[];
-try{objs=JSON.parse(localStorage.getItem(OK)||'[]')}catch(e){}try{ret=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
-const osave=()=>{try{localStorage.setItem(OK,JSON.stringify(objs));localStorage.setItem(RK,JSON.stringify(ret))}catch(e){}};
+const OK='malach-objets',RK='malach-retires',CK='malach-rubriques';let objs=[],ret=[],cats={};
+try{objs=JSON.parse(localStorage.getItem(OK)||'[]')}catch(e){}try{ret=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}try{cats=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
+const osave=()=>{try{localStorage.setItem(OK,JSON.stringify(objs));localStorage.setItem(RK,JSON.stringify(ret));localStorage.setItem(CK,JSON.stringify(cats))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function draw(){$('ol').innerHTML=objs.map(o=>`<button class="i" data-i="obj" data-obj="${esc(o.id)}" data-inv="o:${esc(o.id)}">${esc(o.n)}</button>`).join('');tidy();}
-function tidy(){
-for(const k of ret)document.querySelectorAll(`#inv [data-inv="${k}"]`).forEach(el=>{(el.closest('.ctr')||el).hidden=true;});
-document.querySelectorAll('#inv .grp').forEach(g=>{const any=[...g.querySelectorAll('[data-inv]')].some(el=>!(el.closest('.ctr')||el).hidden);const head=g.previousElementSibling;if(head&&head.classList.contains('sub'))head.hidden=!any&&g.id!=='ol';});
-const eq=$('eqtags');const anyEq=[...eq.querySelectorAll('[data-inv]')].some(el=>!el.hidden);eq.hidden=!anyEq;}
+const zone=c=>document.querySelector(`#inv .zone[data-cat="${c}"]`)||document.querySelector('#inv .zone[data-cat="equip"]');
+const builtins=[...document.querySelectorAll('#inv .zone [data-inv]')];
+const home={};builtins.forEach(b=>home[b.dataset.inv]=b.closest('.zone').dataset.cat);
+const catOf=k=>cats[k]||(k.startsWith('o:')?'equip':home[k]||'equip');
+function draw(){
+for(const k of ret)document.querySelectorAll(`#inv [data-inv="${k}"]`).forEach(el=>{const row=el.closest('.ctr');if(row)row.hidden=true;else el.remove();});
+builtins.forEach(b=>{if(b.isConnected)zone(catOf(b.dataset.inv)).appendChild(b);});
+document.querySelectorAll('#inv .zone [data-obj]').forEach(b=>b.remove());
+objs.forEach(o=>{const t=document.createElement('template');t.innerHTML=`<button class="i" data-i="obj" data-obj="${esc(o.id)}" data-inv="o:${esc(o.id)}">${esc(o.n)}</button>`;zone(catOf('o:'+o.id)).appendChild(t.content.firstChild);});
+const cons=[...document.querySelectorAll('#inv .ctr [data-inv]')];const grp=cons[0]&&cons[0].closest('.grp');
+if(grp){const any=cons.some(el=>!el.closest('.ctr').hidden);grp.hidden=!any;const h=grp.previousElementSibling;if(h&&h.classList.contains('sub'))h.hidden=!any;}
+}
 window.malachObj=id=>{const o=objs.find(x=>x.id===id);return o?['Objet ajouté',o.n,o.note?`<p>${esc(o.note).replace(/\n/g,'<br>')}</p>`:`<p>Pas de description.</p>`]:null;};
 window.malachGet=id=>objs.find(x=>x.id===id)||null;
 window.malachEdit=(id,n,note)=>{const o=objs.find(x=>x.id===id);if(!o)return;o.n=n;o.note=note;osave();draw();};
-window.malachRemove=key=>{if(key.startsWith('o:')){objs=objs.filter(o=>o.id!==key.slice(2));}else if(!ret.includes(key))ret.push(key);osave();draw();};
+window.malachCat=catOf;
+window.malachMove=(k,c)=>{cats[k]=c;osave();draw();};
+window.malachRemove=key=>{if(key.startsWith('o:')){objs=objs.filter(o=>o.id!==key.slice(2));}else if(!ret.includes(key))ret.push(key);delete cats[key];osave();draw();};
 const form=$('of');
 $('oadd').addEventListener('click',()=>{form.hidden=false;$('oadd').hidden=true;$('oname').focus();});
 const reset=()=>{form.reset();form.hidden=true;$('oadd').hidden=false;};
@@ -462,6 +481,21 @@ form.addEventListener('submit',e=>{e.preventDefault();const n=$('oname').value.t
 objs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,note:$('onote').value.trim()});
 osave();draw();reset();});
 draw();
+/* Glisser-déposer : appui long au doigt, glisser direct à la souris */
+const inv=$('inv');let src=null,ghost=null,over=null,timer=null,sx=0,sy=0,dragging=false,block=false;
+const target=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el)return null;const z=el.closest('#inv .zone');if(z)return z;const s=el.closest('#inv .sub');return s&&s.nextElementSibling&&s.nextElementSibling.classList.contains('zone')?s.nextElementSibling:null;};
+function start(x,y){dragging=true;inv.classList.add('drag');src.classList.add('lift');ghost=document.createElement('div');ghost.id='ghost';ghost.textContent=src.textContent;document.body.appendChild(ghost);move(x,y);if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+function move(x,y){ghost.style.left=x+'px';ghost.style.top=y+'px';const z=target(x,y);if(z!==over){if(over)over.classList.remove('over');over=z;if(over)over.classList.add('over');}}
+function end(drop){clearTimeout(timer);if(dragging){if(drop&&over&&src){window.malachMove(src.dataset.inv,over.dataset.cat);}block=true;setTimeout(()=>block=false,450);}
+if(over)over.classList.remove('over');if(ghost)ghost.remove();if(src)src.classList.remove('lift');inv.classList.remove('drag');src=ghost=over=null;dragging=false;}
+document.addEventListener('click',e=>{if(block&&e.target.closest('#inv')){e.stopPropagation();e.preventDefault();}},true);
+inv.addEventListener('touchstart',e=>{const b=e.target.closest('.zone button.i');if(!b||e.touches.length>1)return;src=b;const t=e.touches[0];sx=t.clientX;sy=t.clientY;timer=setTimeout(()=>start(sx,sy),320);},{passive:true});
+inv.addEventListener('touchmove',e=>{if(!src)return;const t=e.touches[0];if(dragging){e.preventDefault();move(t.clientX,t.clientY);}else if(Math.hypot(t.clientX-sx,t.clientY-sy)>8){clearTimeout(timer);src=null;}},{passive:false});
+inv.addEventListener('touchend',()=>{if(src)end(true);});inv.addEventListener('touchcancel',()=>{if(src)end(false);});
+inv.addEventListener('contextmenu',e=>{if(e.target.closest('.zone button.i'))e.preventDefault();});
+inv.addEventListener('mousedown',e=>{const b=e.target.closest('.zone button.i');if(!b||e.button!==0)return;src=b;sx=e.clientX;sy=e.clientY;e.preventDefault();});
+document.addEventListener('mousemove',e=>{if(!src)return;if(dragging)move(e.clientX,e.clientY);else if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)start(e.clientX,e.clientY);});
+document.addEventListener('mouseup',()=>{if(!src)return;if(dragging)end(true);else{src=null;}});
 }
 {
 const NK='malach-notes';let notes=[];try{notes=JSON.parse(localStorage.getItem(NK)||'[]')}catch(e){}
