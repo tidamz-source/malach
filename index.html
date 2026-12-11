@@ -45,11 +45,12 @@ header .pic{background:none;cursor:pointer;font:inherit;flex:none;width:118px;he
 <header>
 <div class="id">
 <button class="pic" aria-label="Voir l'illustration de Malach en plein écran"><img src="img/portrait-tete.jpg" alt="" width="118" height="118"></button>
-<div><h1>Malach</h1><p>Aasimar · Druide du Cercle de la Lune · Niveau 4 · Guide</p></div>
+<div><h1>Malach</h1><p>Aasimar · Druide du Cercle de la Lune · Niveau <span data-v="lvl">4</span> · Guide</p></div>
 </div>
-<button class="i xp" data-i="xp"><div class="lbl">Expérience</div><div class="num" style="font-size:30px;font-weight:600">5 300 XP</div><div class="bar"><b style="width:82%"></b></div><div style="font-size:13px;color:var(--mute)">niveau 5 à 6 500</div></button>
+<button class="i xp" data-i="xp"><div class="lbl">Expérience</div><div class="num" style="font-size:30px;font-weight:600"><span data-v="xp">5 300</span> XP</div><div class="bar"><b data-v="xpbar" style="width:82%"></b></div><div style="font-size:13px;color:var(--mute)" data-v="xpnext">niveau 5 à 6 500</div></button>
 </header>
 <p class="hint"><svg aria-hidden="true" style="flex:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a7c47f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Touche n'importe quel élément de la fiche pour voir comment il fonctionne et quels dés lancer.</p>
+<button id="lvlup" class="lvlup" hidden><span class="num" id="lvlupt">Niveau 5 atteint !</span><span>Mettre à jour la fiche</span></button>
 
 <style>
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -65,19 +66,19 @@ header .pic{background:none;cursor:pointer;font:inherit;flex:none;width:118px;he
 @media(max-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <div class="stats">
-<button class="i" data-i="for"><div class="s">FOR</div><div class="v num">10</div><div class="m">+0</div></button>
-<button class="i" data-i="dex"><div class="s">DEX</div><div class="v num">13</div><div class="m">+1</div></button>
-<button class="i" data-i="con"><div class="s">CON</div><div class="v num">16</div><div class="m">+3</div></button>
-<button class="i" data-i="int"><div class="s">INT</div><div class="v num">12</div><div class="m">+1</div></button>
-<button class="i sag" data-i="sag"><div class="s">SAG</div><div class="v num">18</div><div class="m">+4</div></button>
-<button class="i" data-i="cha"><div class="s">CHA</div><div class="v num">8</div><div class="m">−1</div></button>
+<button class="i" data-i="for"><div class="s">FOR</div><div class="v num" data-v="s_for">10</div><div class="m" data-v="m_for">+0</div></button>
+<button class="i" data-i="dex"><div class="s">DEX</div><div class="v num" data-v="s_dex">13</div><div class="m" data-v="m_dex">+1</div></button>
+<button class="i" data-i="con"><div class="s">CON</div><div class="v num" data-v="s_con">16</div><div class="m" data-v="m_con">+3</div></button>
+<button class="i" data-i="int"><div class="s">INT</div><div class="v num" data-v="s_int">12</div><div class="m" data-v="m_int">+1</div></button>
+<button class="i sag" data-i="sag"><div class="s">SAG</div><div class="v num" data-v="s_sag">18</div><div class="m" data-v="m_sag">+4</div></button>
+<button class="i" data-i="cha"><div class="s">CHA</div><div class="v num" data-v="s_cha">8</div><div class="m" data-v="m_cha">−1</div></button>
 </div>
 <div class="chips">
-<button class="i" data-i="maitrise">Maîtrise <b>+2</b></button>
-<button class="i" data-i="init">Initiative <b>+1</b></button>
+<button class="i" data-i="maitrise">Maîtrise <b data-v="pb">+2</b></button>
+<button class="i" data-i="init">Initiative <b data-v="init">+1</b></button>
 <button class="i" data-i="vitesse">Vitesse <b>9 m</b></button>
 <button class="i" data-i="taille">Taille <b>Moyenne</b></button>
-<button class="i" data-i="passive">Perception passive <b>16</b></button>
+<button class="i" data-i="passive">Perception passive <b data-v="passive">16</b></button>
 </div>
 
 <style>
@@ -112,31 +113,31 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <h2>Jets &amp; compétences</h2>
 <div class="sub">Jets de sauvegarde</div>
 <div class="tags">
-<button class="i" data-i="js">For +0</button><button class="i" data-i="js">Dex +1</button><button class="i" data-i="js">Con +3</button><button class="i pro" data-i="js">Int +3</button><button class="i pro" data-i="js">Sag +6</button><button class="i" data-i="js">Cha −1</button>
+<button class="i" data-i="js">For <span data-v="js_for">+0</span></button><button class="i" data-i="js">Dex <span data-v="js_dex">+1</span></button><button class="i" data-i="js">Con <span data-v="js_con">+3</span></button><button class="i pro" data-i="js">Int <span data-v="js_int">+3</span></button><button class="i pro" data-i="js">Sag <span data-v="js_sag">+6</span></button><button class="i" data-i="js">Cha <span data-v="js_cha">−1</span></button>
 </div>
 <div class="sub">Compétences maîtrisées</div>
 <div class="tags">
-<button class="i pro" data-i="arcanes">Arcanes +3</button><button class="i pro" data-i="discretion">Discrétion +3</button><button class="i pro" data-i="perception">Perception +6</button><button class="i pro" data-i="survie">Survie +6</button>
+<button class="i pro" data-i="arcanes">Arcanes <span data-v="sk_arcanes">+3</span></button><button class="i pro" data-i="discretion">Discrétion <span data-v="sk_discretion">+3</span></button><button class="i pro" data-i="perception">Perception <span data-v="sk_perception">+6</span></button><button class="i pro" data-i="survie">Survie <span data-v="sk_survie">+6</span></button>
 </div>
 <div class="sub">Autres compétences</div>
-<button class="i row" data-i="comp">Dressage +4 · Intuition +4 · Médecine +4 · Nature +1 · Histoire +1 · Investigation +1 · Religion +1 · Acrobaties +1 · Escamotage +1 · Athlétisme +0 · Tromperie, Intimidation, Représentation, Persuasion −1</button>
+<button class="i row" data-i="comp" data-v="comprow">Dressage +4 · Intuition +4 · Médecine +4 · Nature +1 · Histoire +1 · Investigation +1 · Religion +1 · Acrobaties +1 · Escamotage +1 · Athlétisme +0 · Tromperie, Intimidation, Représentation, Persuasion −1</button>
 </section>
 
 <section>
 <h2>Combat</h2>
 <div class="boxes">
-<button class="i" data-i="pv"><div class="k">PV MAX</div><div class="n num">35</div></button>
-<button class="i" data-i="dv"><div class="k">DÉS DE VIE</div><div class="n num">4d8</div></button>
+<button class="i" data-i="pv"><div class="k">PV MAX</div><div class="n num" data-v="hp">35</div></button>
+<button class="i" data-i="dv"><div class="k">DÉS DE VIE</div><div class="n num" data-v="hd">4d8</div></button>
 <button class="i" data-i="inspi"><div class="k">INSPIRATION</div><div class="n num">✓</div></button>
 </div>
-<div class="ctr" style="margin:0 0 10px"><span class="nm"><button class="i" data-i="pv" style="font-weight:600">PV actuels</button> <span id="pvbar" style="display:block;height:6px;border-radius:3px;background:var(--deep);margin-top:4px"><b style="display:block;height:6px;border-radius:3px;background:var(--moss);width:100%"></b></span></span><button class="pm" data-k="pv" data-d="-1" aria-label="Retirer 1 PV">−</button><input id="c-pv" data-k="pv" type="number" inputmode="numeric" min="0" max="35" aria-label="Points de vie actuels"><button class="pm" data-k="pv" data-d="1" aria-label="Ajouter 1 PV">+</button><span style="color:var(--mute);font-size:15px">/ 35</span></div>
+<div class="ctr" style="margin:0 0 10px"><span class="nm"><button class="i" data-i="pv" style="font-weight:600">PV actuels</button> <span id="pvbar" style="display:block;height:6px;border-radius:3px;background:var(--deep);margin-top:4px"><b style="display:block;height:6px;border-radius:3px;background:var(--moss);width:100%"></b></span></span><button class="pm" data-k="pv" data-d="-1" aria-label="Retirer 1 PV">−</button><input id="c-pv" data-k="pv" type="number" inputmode="numeric" min="0" aria-label="Points de vie actuels"><button class="pm" data-k="pv" data-d="1" aria-label="Ajouter 1 PV">+</button><span style="color:var(--mute);font-size:15px">/ <span data-v="hp">35</span></span></div>
 <button class="i row" data-i="ca"><b>CA :</b> selon ton armure, +2 avec le bouclier</button>
 <table style="margin-top:8px">
 <thead><tr><th scope="col" style="width:34%">Arme</th><th scope="col" style="width:26%">Attaque</th><th scope="col" style="width:40%">Dégâts</th></tr></thead>
 <tbody>
-<tr><th scope="row"><button class="i" data-i="arccourt">Arc court</button></th><td>+3</td><td>1d6+1 perforant</td></tr>
-<tr><th scope="row"><button class="i" data-i="arclong">Arc long</button></th><td>+3</td><td>1d8+1 perforant</td></tr>
-<tr><th scope="row"><button class="i" data-i="cimeterre">Cimeterre</button></th><td>+3 (finesse)</td><td>1d6+1 tranchant</td></tr>
+<tr><th scope="row"><button class="i" data-i="arccourt">Arc court</button></th><td data-v="watk">+3</td><td><span data-v="wd6">1d6+1</span> perforant</td></tr>
+<tr><th scope="row"><button class="i" data-i="arclong">Arc long</button></th><td data-v="watk">+3</td><td><span data-v="wd8">1d8+1</span> perforant</td></tr>
+<tr><th scope="row"><button class="i" data-i="cimeterre">Cimeterre</button></th><td><span data-v="watk">+3</span> (finesse)</td><td><span data-v="wd6">1d6+1</span> tranchant</td></tr>
 </tbody>
 </table>
 <button class="i row" data-i="formations" style="margin-top:8px"><b>Formations :</b> armures légères et intermédiaires, boucliers · armes courantes et de guerre (Gardien)</button>
@@ -146,16 +147,17 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <section>
 <h2>Magie</h2>
 <div class="boxes">
-<button class="i" data-i="dd"><div class="k">DD DES SORTS</div><div class="n num">14</div></button>
-<button class="i" data-i="att"><div class="k">ATTAQUE DE SORT</div><div class="n num">+6</div></button>
-<button class="i" data-i="slots"><div class="k">EMPLACEMENTS</div><div class="n num" style="font-size:22px;padding:3px 0">4 · 3</div></button>
+<button class="i" data-i="dd"><div class="k">DD DES SORTS</div><div class="n num" data-v="dd">14</div></button>
+<button class="i" data-i="att"><div class="k">ATTAQUE DE SORT</div><div class="n num" data-v="att">+6</div></button>
+<button class="i" data-i="slots"><div class="k">EMPLACEMENTS</div><div class="n num" style="font-size:22px;padding:3px 0" data-v="slots">4 · 3</div></button>
 </div>
 <div class="sub">Sorts de cercle, toujours préparés</div>
-<div class="tags">
-<button class="i pro" data-i="soins">Soins</button><button class="i pro" data-i="rayon">Rayon de lune</button><button class="i pro" data-i="feu">Feu stellaire</button>
+<div class="tags" id="circle">
+<button class="i pro" data-i="soins">Soins</button><button class="i pro" data-i="rayon">Rayon de lune</button><button class="i pro" data-i="feu">Feu stellaire</button><button class="i pro" data-i="comanimaux">Communication avec les animaux</button>
 </div>
+<div id="spellbox"></div>
 <div class="sub">Autres capacités</div>
-<button class="i row" data-i="initie"><b>Initié à la magie :</b> 2 sorts mineurs + 1 sort de niveau 1, à choisir</button>
+<button class="i row" data-i="initie"><b>Initié à la magie :</b> 2 sorts mineurs + 1 sort de niveau 1 (choix ci-dessus)</button>
 <button class="i row" data-i="compagnon"><b>Compagnon sauvage :</b> 1 Forme sauvage pour lancer Appel de familier</button>
 </section>
 
@@ -217,10 +219,10 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <div class="col">
 <section>
 <h2><button class="i" data-i="forme">Forme sauvage</button></h2>
-<button class="i row" data-i="forme">Action bonus · 2 utilisations (repos court : 1, repos long : toutes) · durée 2 h · FP max 1 · pas de vol avant le niveau 8</button>
+<button class="i row" data-i="forme" data-v="wsrow">Action bonus · 2 utilisations (repos court : 1, repos long : toutes) · durée 2 h · FP max 1 · pas de vol avant le niveau 8</button>
 <div class="boxes" style="margin-top:8px">
-<button class="i" data-i="pvtemp"><div class="k">PV TEMPORAIRES</div><div class="n num">12</div></button>
-<button class="i" data-i="caforme"><div class="k">CA (13 + SAG)</div><div class="n num">17</div></button>
+<button class="i" data-i="pvtemp"><div class="k">PV TEMPORAIRES</div><div class="n num" data-v="wsthp">12</div></button>
+<button class="i" data-i="caforme"><div class="k">CA (13 + SAG)</div><div class="n num" data-v="wsac">17</div></button>
 </div>
 <table>
 <thead><tr><th scope="col" style="width:44%">Forme</th><th scope="col" style="width:56%">Rôle</th></tr></thead>
@@ -232,16 +234,22 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <tr><th scope="row"><button class="i" data-i="chat">Chat</button></th><td>Infiltration</td></tr>
 <tr><th scope="row"><button class="i" data-i="cheval">Cheval de selle</button></th><td>Monture, voyage</td></tr>
 </tbody>
+<tbody id="xforms"></tbody>
 </table>
+</section>
+
+<section>
+<h2>Capacités de classe</h2>
+<div class="tags" id="feats"></div>
 </section>
 
 <section>
 <h2>Traits d'Aasimar</h2>
 <button class="i row" data-i="resist"><b>Résistance céleste :</b> nécrotique et radiant</button>
 <button class="i row" data-i="vision"><b>Vision dans le noir :</b> 18 m</button>
-<button class="i row" data-i="mains"><b>Mains guérisseuses :</b> 2d4 PV, 1 fois par repos long</button>
+<button class="i row" data-i="mains"><b>Mains guérisseuses :</b> <span data-v="hhd">2d4</span> PV, 1 fois par repos long</button>
 <button class="i row" data-i="lumiere"><b>Porteur de lumière :</b> Lumière</button>
-<button class="i row" data-i="revel"><b>Révélation céleste</b> (action bonus · 1 min · 1/repos long) : +2 dégâts une fois par tour, au choix :</button>
+<button class="i row" data-i="revel"><b>Révélation céleste</b> (action bonus · 1 min · 1/repos long) : <span data-v="pbp">+2</span> dégâts une fois par tour, au choix :</button>
 <div class="tags" style="margin-top:6px">
 <button class="i" data-i="ailes">Ailes célestes</button><button class="i" data-i="rayonnement">Rayonnement intérieur</button><button class="i" data-i="voile">Voile nécrotique</button>
 </div>
@@ -251,10 +259,11 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <h2>Dons</h2>
 <button class="i row" data-i="initie"><b>Initié à la magie (druide)</b>, don d'origine</button>
 <button class="i row" data-i="amelio"><b>Amélioration de caractéristique :</b> +1 Sag, +1 Con (niveau 4)</button>
+<div id="donsx"></div>
 </section>
 </div>
 </div>
-<p style="margin:0;font-size:13px;color:#a9b495;text-align:center">PV calculés avec la valeur fixe. Si ta table tire les PV aux dés, garde ton total et ajoute +4 pour la nouvelle Con. Règles D&amp;D 2024.</p>
+<p style="margin:0;font-size:13px;color:#a9b495;text-align:center">PV calculés avec la valeur fixe : 8 + Con au niveau 1, puis 5 + Con par niveau. Règles D&amp;D 2024.</p>
 </div>
 
 
@@ -305,6 +314,53 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <button data-v="fiche" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Fiche</button>
 <button data-v="notes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Notes</button>
 </nav>
+<style>
+.lvlup{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;text-align:left;cursor:pointer;background:var(--moss);color:#15231b;border:0;border-radius:16px;padding:14px 18px;font:600 16px 'Work Sans',system-ui,sans-serif;box-shadow:0 0 0 4px rgba(167,196,127,.18)}
+.lvlup .num{font-size:24px;font-weight:700}
+.lvlup:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.xpadd{display:flex;gap:8px;margin:10px 0}
+.xpadd input,.fixin{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--line);background:#15231b;color:var(--ink);font:600 20px 'Fraunces',Georgia,serif;padding:0 12px}
+.xpq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.xpq .btn{min-height:40px;padding:0 12px}
+.xpbar2{height:10px;border-radius:5px;background:var(--deep);margin:6px 0}.xpbar2 b{display:block;height:10px;border-radius:5px;background:var(--moss)}
+.xtab{width:100%;font-size:14px;margin-top:8px}.xtab td,.xtab th{padding:5px 8px;border-bottom:1px solid #34503f;color:var(--soft);font-weight:400}.xtab tr.me td,.xtab tr.me th{color:var(--hi);font-weight:700}
+details.pal summary{cursor:pointer;color:var(--hi);font-weight:600;min-height:44px;display:flex;align-items:center}
+#wiz{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#wiz .in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#wiz .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#wiz h2{margin:0;font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:600}
+#wiz h3{margin:0 0 8px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:var(--hi)}
+#wiz .card{background:var(--card);border-radius:18px;padding:16px 18px}
+#wiz .card p,#wiz .card li{color:var(--soft);font-size:15.5px}
+#wiz ul.auto{margin:0;padding-left:20px}
+#wiz ul.auto b{color:var(--ink)}
+#wiz .steps{display:flex;gap:6px;flex-wrap:wrap}
+#wiz .steps span{font-size:13px;padding:4px 10px;border-radius:12px;background:var(--deep);color:var(--mute)}
+#wiz .steps span.cur{background:var(--moss);color:#15231b;font-weight:700}
+#wiz .steps span.done{color:var(--hi)}
+#wiz .nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;position:sticky;bottom:0;padding:12px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
+#wiz .err{color:#f0b3a5;font-size:14.5px;margin:0}
+#wiz .x{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;color:var(--soft)}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:#a7c47f;flex:none}
+.opt b{color:var(--ink)}
+.asirow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.asirow label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.asirow select,.wtxt{height:44px;border-radius:10px;border:1px solid var(--line);background:#15231b;color:var(--ink);font:16px 'Work Sans',system-ui,sans-serif;padding:0 10px}
+.wtxt{width:100%}
+.ch .cnt{font-weight:700;color:var(--hi)}
+.ch .srch{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:#15231b;color:var(--ink);font:16px 'Work Sans',system-ui,sans-serif;padding:0 12px;margin:8px 0}
+.ch .lv{font-size:13px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.ch .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.ch label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--deep);cursor:pointer;font-size:14.5px;min-height:44px}
+.ch label small{display:block;color:var(--mute);font-size:12px}
+.ch label.on{background:#3a5a44;outline:1px solid var(--moss)}
+.ch label.off{opacity:.45}
+.ch input{width:18px;height:18px;accent-color:#a7c47f;flex:none}
+#spellbox .sub .btn{min-height:32px;padding:0 10px;font-size:13px;margin-left:8px;vertical-align:middle}
+#spellbox .miss{color:#e0b25c;font-size:13.5px}
+</style>
+<div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wizt" hidden><div class="in" id="wizin"></div></div>
 <style>
 #lb{position:fixed;inset:0;z-index:40;background:#fff;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);opacity:0;pointer-events:none;transition:opacity .2s}
 #lb.open{opacity:1;pointer-events:auto}
@@ -408,11 +464,12 @@ couchage:['Équipement','Sac de couchage',`<p>Pour dormir à la belle étoile pe
 tente:['Équipement','Tente',`<p>Un abri pour deux personnes contre la pluie et le vent.</p>`],
 amelio:['Don de niveau 4','Amélioration de caractéristique',`<p>Tu as gagné +1 en Sagesse (17 → 18) et +1 en Constitution (15 → 16).</p>`+L(['Sag 18 : mod. +4, donc DD 14 et attaque +6','Con 16 : mod. +3, donc +1 PV par niveau (+4 PV)'])]
 };
-const KEY='malach-inventaire',DEF={po:57,pa:0,pc:0,fl:20,pot:1,pv:35},MAX={pv:35};
+const KEY='malach-inventaire',DEF={po:57,pa:0,pc:0,fl:20,pot:1,pv:35},MAX={get pv(){return window.malachHpMax||35}};
 const clamp=(k,v)=>Math.min(MAX[k]??Infinity,Math.max(0,Math.floor(+v||0)));
 let inv={...DEF};try{inv={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(inv))}catch(e){}};
-const show=()=>{for(const k in DEF){const el=document.getElementById('c-'+k);if(el)el.value=inv[k]}const pb=document.querySelector('#pvbar b');if(pb){const r=inv.pv/35;pb.style.width=(r*100)+'%';pb.style.background=r>.5?'#a7c47f':r>.25?'#e0b25c':'#e07a5f'}};
+const show=()=>{for(const k in DEF){const el=document.getElementById('c-'+k);if(el)el.value=inv[k]}const pb=document.querySelector('#pvbar b');if(pb){const r=inv.pv/(window.malachHpMax||35);pb.style.width=(r*100)+'%';pb.style.background=r>.5?'#a7c47f':r>.25?'#e0b25c':'#e07a5f'}};
+window.malachInvShow=()=>{inv.pv=clamp('pv',inv.pv);show();};window.malachPvAdd=d=>{inv.pv=clamp('pv',(+inv.pv||0)+d);save();show();};
 show();
 document.addEventListener('click',e=>{const b=e.target.closest('button.pm');if(!b)return;const k=b.dataset.k;inv[k]=clamp(k,(+inv[k]||0)+(+b.dataset.d));save();show();});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in DEF))return;inv[k]=clamp(k,e.target.value);save();show();});
@@ -443,6 +500,259 @@ function close(){sheet.classList.remove('open');veil.classList.remove('open');sh
 document.addEventListener('click',e=>{const b=e.target.closest('button.i');if(!b)return;if(b.classList.contains('on')&&sheet.classList.contains('open'))close();else open(b.dataset.i,b);});
 document.getElementById('x').addEventListener('click',close);veil.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close();});
+/* ===== Moteur de niveau (D&D 2024, druide du Cercle de la Lune) ===== */
+const XPT=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
+const WSU=[0,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4];
+const CANT=[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4];
+const PREP=[4,5,6,7,9,10,11,12,14,15,16,16,17,17,18,18,19,20,21,22];
+const SLOTS=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
+const ASIL=[8,12,16];
+const BASE={for:10,dex:13,con:16,int:12,sag:18,cha:8};
+const SN={for:'Force',dex:'Dextérité',con:'Constitution',int:'Intelligence',sag:'Sagesse',cha:'Charisme'};
+const SA={for:'For',dex:'Dex',con:'Con',int:'Int',sag:'Sag',cha:'Cha'};
+const FEATS=[[1,'comanimaux','Druidique'],[1,'formations','Ordre primordial : Gardien'],[2,'forme','Forme sauvage'],[2,'compagnon','Compagnon sauvage'],[3,'formescercle','Formes du cercle'],[5,'regain','Regain sauvage'],[6,'formesam','Formes du cercle améliorées'],[7,'fureur','Fureur élémentaire'],[10,'foulee','Foulée sélène'],[14,'lunaire','Forme lunaire'],[15,'fureur2','Fureur élémentaire améliorée'],[18,'incanimale','Incantation animale'],[19,'faveur','Faveur épique'],[20,'archi','Archidruide']];
+const CIRC=[[5,'invanimaux','Invocation d\'animaux'],[7,'fontaine','Fontaine de lune'],[9,'soinsgroupe','Soins de groupe']];
+/* Liste des sorts de druide 2024 [français, anglais]. Les sorts de cercle et Communication avec les animaux sont toujours préparés et n'y figurent pas. */
+const SP=[
+[['Assistance','Guidance'],['Bouffée de poison','Poison Spray'],['Coup de tonnerre','Thunderclap'],['Druidisme','Druidcraft'],['Élémentalisme','Elementalism'],['Épargner les mourants','Spare the Dying'],['Flammes','Produce Flame'],['Fouet épineux','Thorn Whip'],['Gourdin magique','Shillelagh'],['Message','Message'],['Réparation','Mending'],['Résistance','Resistance']],
+[['Amitié avec les animaux','Animal Friendship'],['Baies nourricières','Goodberry'],['Charme-personne','Charm Person'],['Couteau de glace','Ice Knife'],['Création ou destruction d\'eau','Create or Destroy Water'],['Détection de la magie','Detect Magic'],['Détection du poison et des maladies','Detect Poison and Disease'],['Enchevêtrement','Entangle'],['Grande foulée','Longstrider'],['Lueurs féeriques','Faerie Fire'],['Mot de guérison','Healing Word'],['Nappe de brouillard','Fog Cloud'],['Protection contre le mal et le bien','Protection from Evil and Good'],['Purification de nourriture et d\'eau','Purify Food and Drink'],['Saut','Jump'],['Vague tonnante','Thunderwave']],
+[['Agrandissement/Rapetissement','Enlarge/Reduce'],['Aide','Aid'],['Amélioration de caractéristique','Enhance Ability'],['Augure','Augury'],['Bourrasque','Gust of Wind'],['Chauffer le métal','Heat Metal'],['Croissance d\'épines','Spike Growth'],['Détection des pièges','Find Traps'],['Flamme éternelle','Continual Flame'],['Immobilisation de personne','Hold Person'],['Invocation de bête','Summon Beast'],['Lame de feu','Flame Blade'],['Localisation d\'animaux ou de plantes','Locate Animals or Plants'],['Localisation d\'objet','Locate Object'],['Messager animal','Animal Messenger'],['Passage sans trace','Pass without Trace'],['Peau d\'écorce','Barkskin'],['Protection contre le poison','Protection from Poison'],['Restauration partielle','Lesser Restoration'],['Sens animal','Beast Sense'],['Sphère de feu','Flaming Sphere'],['Vision dans le noir','Darkvision']],
+[['Appel de la foudre','Call Lightning'],['Arme élémentaire','Elemental Weapon'],['Aura de vitalité','Aura of Vitality'],['Communication avec les plantes','Speak with Plants'],['Croissance végétale','Plant Growth'],['Dissipation de la magie','Dispel Magic'],['Fusion dans la pierre','Meld into Stone'],['Invocation de fée','Summon Fey'],['Lumière du jour','Daylight'],['Marche sur l\'onde','Water Walk'],['Mort simulée','Feign Death'],['Mur de vent','Wind Wall'],['Protection contre l\'énergie','Protection from Energy'],['Respiration aquatique','Water Breathing'],['Retour à la vie','Revivify'],['Tempête de neige','Sleet Storm']],
+[['Bouclier de feu','Fire Shield'],['Charme-monstre','Charm Monster'],['Confusion','Confusion'],['Contrôle de l\'eau','Control Water'],['Divination','Divination'],['Domination de bête','Dominate Beast'],['Façonnage de la pierre','Stone Shape'],['Flétrissement','Blight'],['Insecte géant','Giant Insect'],['Invocation d\'élémentaire','Summon Elemental'],['Invocation d\'élémentaires mineurs','Conjure Minor Elementals'],['Invocation d\'êtres sylvestres','Conjure Woodland Beings'],['Liane avide','Grasping Vine'],['Liberté de mouvement','Freedom of Movement'],['Localisation de créature','Locate Creature'],['Métamorphose','Polymorph'],['Mur de feu','Wall of Fire'],['Peau de pierre','Stoneskin'],['Tempête de grêle','Ice Storm'],['Terrain hallucinatoire','Hallucinatory Terrain']],
+[['Barrière antivie','Antilife Shell'],['Cône de froid','Cone of Cold'],['Coercition mystique','Geas'],['Communion avec la nature','Commune with Nature'],['Contagion','Contagion'],['Convocation d\'élémentaire','Conjure Elemental'],['Éveil','Awaken'],['Fléau d\'insectes','Insect Plague'],['Lien planaire','Planar Binding'],['Mur de pierre','Wall of Stone'],['Réincarnation','Reincarnate'],['Restauration supérieure','Greater Restoration'],['Scrutation','Scrying'],['Voyage par les arbres','Tree Stride']],
+[['Convocation de fée','Conjure Fey'],['Déplacement de terrain','Move Earth'],['Festin des héros','Heroes\' Feast'],['Guérison','Heal'],['Marche sur le vent','Wind Walk'],['Mur d\'épines','Wall of Thorns'],['Orientation','Find the Path'],['Passage par les plantes','Transport via Plants'],['Pétrification','Flesh to Stone'],['Rayon de soleil','Sunbeam']],
+[['Changement de plan','Plane Shift'],['Inversion de la gravité','Reverse Gravity'],['Mirage','Mirage Arcane'],['Régénération','Regenerate'],['Symbole','Symbol'],['Tempête de feu','Fire Storm']],
+[['Antipathie/Sympathie','Antipathy/Sympathy'],['Contrôle du climat','Control Weather'],['Embrouillement','Befuddlement'],['Explosion solaire','Sunburst'],['Formes animales','Animal Shapes'],['Nuage incendiaire','Incendiary Cloud'],['Tremblement de terre','Earthquake'],['Tsunami','Tsunami']],
+[['Changement de forme','Shapechange'],['Prémonition','Foresight'],['Résurrection suprême','True Resurrection'],['Tempête vengeresse','Storm of Vengeance']]];
+const SPL={};SP.forEach((g,l)=>g.forEach(([fr,en])=>SPL[en]={fr,en,l}));
+const fmt=n=>n>=0?'+'+n:'−'+Math.abs(n);
+const nf=n=>n.toLocaleString('fr-FR');
+const md=s=>Math.floor((s-10)/2);
+const lvOf=xp=>{let l=1;for(let i=0;i<20;i++)if(xp>=XPT[i])l=i+1;return l;};
+const PK='malach-prog';
+let P={xp:5300,lvl:4,ch:{},cant:[],prep:[],ic:[],is:[]};
+try{P={...P,...JSON.parse(localStorage.getItem(PK)||'{}')}}catch(e){}
+const psave=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+function model(st,lvl){
+  const s={...BASE};
+  for(const k in st.ch){const L=+k;if(L>lvl)continue;const c=st.ch[k];
+    if(c.asi&&!c.feat)for(const a in c.asi)s[a]=Math.min(20,s[a]+c.asi[a]);
+    if(c.boonStat)s[c.boonStat]=Math.min(30,s[c.boonStat]+1);}
+  const m={};for(const a in s)m[a]=md(s[a]);
+  const pb=Math.ceil(lvl/4)+1;
+  const fury=(Object.values(st.ch).find(c=>c.fury)||{}).fury||null;
+  const sk={arcanes:m.int+pb,discretion:m.dex+pb,perception:m.sag+pb,survie:m.sag+pb,dressage:m.sag,intuition:m.sag,medecine:m.sag,nature:m.int,histoire:m.int,investigation:m.int,religion:m.int,acrobaties:m.dex,escamotage:m.dex,athletisme:m.for,cha:m.cha};
+  const js={for:m.for,dex:m.dex,con:m.con+(lvl>=6?m.sag:0),int:m.int+pb,sag:m.sag+pb,cha:m.cha};
+  const wsCR=lvl>=3?String(Math.floor(lvl/3)):lvl>=2?'1/4':'—';
+  return {lvl,s,m,pb,sk,js,fury,hp:3+5*lvl+m.con*lvl,dd:8+pb+m.sag,att:pb+m.sag,slots:SLOTS[lvl-1],cant:CANT[lvl-1],prep:PREP[lvl-1],
+    wsu:WSU[lvl-1],wsCR,fly:lvl>=8,dur:Math.floor(lvl/2),thp:lvl>=3?3*lvl:lvl,wsac:13+m.sag,feu:lvl>=17?4:lvl>=11?3:lvl>=5?2:1,maxsl:SLOTS[lvl-1].length,
+    forms:lvl>=8?8:lvl>=4?6:4};
+}
+const slotTxt=a=>a.join(' · ');
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'');
+function setV(k,v){document.querySelectorAll(`[data-v="${k}"]`).forEach(e=>e.textContent=v);}
+function infos(M){
+  const Ls=M.lvl;const wis=M.m.sag;
+  I.for=['Caractéristique',`Force ${M.s.for} (${fmt(M.m.for)})`,`<p>La puissance physique : soulever, pousser, grimper, nager en force.</p>`+R('À lancer',`Test de Force : 1d20 ${fmt(M.m.for)}`,`Athlétisme : 1d20 ${fmt(M.sk.athletisme)}`)+T(`En Forme sauvage, tu prends la Force de l'animal : 17 (+3) en loup ou en ours.`)];
+  I.dex=['Caractéristique',`Dextérité ${M.s.dex} (${fmt(M.m.dex)})`,`<p>Agilité, réflexes et précision. Elle sert à tes attaques d'arc et de cimeterre, à l'initiative et à la discrétion.</p>`+R('À lancer',`Initiative : 1d20 ${fmt(M.m.dex)}`,`Attaque à l'arc ou au cimeterre : 1d20 ${fmt(M.m.dex+M.pb)} (Dex + maîtrise)`,`Discrétion : 1d20 ${fmt(M.sk.discretion)}`)];
+  I.con=['Caractéristique',`Constitution ${M.s.con} (${fmt(M.m.con)})`,`<p>Endurance et santé. Elle augmente tes PV et t'aide à garder ta <b>concentration</b>.</p>`+R('Concentration',`Quand tu prends des dégâts pendant un sort de concentration : JS de Con 1d20 ${fmt(M.js.con)}`,'DD = 10, ou la moitié des dégâts si c\'est plus')+(Ls>=6?T('Robustesse accrue (Cercle de la Lune) : ta Sagesse s\'ajoute à tes JS de Constitution.'):'')];
+  I.int=['Caractéristique',`Intelligence ${M.s.int} (${fmt(M.m.int)})`,`<p>Mémoire, savoir et raisonnement. Tu la gardes en Forme sauvage.</p>`+R('À lancer',`Arcanes : 1d20 ${fmt(M.sk.arcanes)} (maîtrisé)`,`Nature, Histoire, Investigation, Religion : 1d20 ${fmt(M.m.int)}`,`JS d'Int : 1d20 ${fmt(M.js.int)} (maîtrisé)`)];
+  I.sag=['Caractéristique principale',`Sagesse ${M.s.sag} (${fmt(wis)})`,`<p>C'est ta caractéristique de druide, d'où sa mise en avant :</p>`+L([`<b>DD de tes sorts</b> : 8 + ${M.pb} + ${wis} = ${M.dd}`,`<b>Attaque de sort</b> : ${M.pb} + ${wis} = ${fmt(M.att)}`,`<b>CA en Forme sauvage</b> : 13 + ${wis} = ${M.wsac}`,`<b>Perception ${fmt(M.sk.perception)}, Survie ${fmt(M.sk.survie)}</b>, perception passive ${10+M.sk.perception}`,`<b>JS de Sag ${fmt(M.js.sag)}</b>, ton meilleur jet de sauvegarde`])];
+  I.cha=['Caractéristique',`Charisme ${M.s.cha} (${fmt(M.m.cha)})`,`<p>Présence et force de persuasion.</p>`+R('À lancer',`Tromperie, Intimidation, Représentation, Persuasion : 1d20 ${fmt(M.m.cha)}`)+T(`Le DD de ton Voile nécrotique en dépend : 8 + ${M.pb} ${fmt(M.m.cha)} = ${8+M.pb+M.m.cha}.`)];
+  I.maitrise=['Règle de base',`Bonus de maîtrise ${fmt(M.pb)}`,`<p>Tu l'ajoutes à tout ce que tu sais faire : armes et armures formées, sorts, compétences et jets de sauvegarde maîtrisés.</p>`+T('Il augmente aux niveaux 5 (+3), 9 (+4), 13 (+5) et 17 (+6) : la fiche se met à jour toute seule.')];
+  I.init=['Combat',`Initiative ${fmt(M.m.dex)}`,`<p>Au début d'un combat, chacun lance son initiative. Le plus haut agit en premier.</p>`+R('À lancer',`1d20 ${fmt(M.m.dex)} (ton mod. de Dex)`)];
+  I.passive=['Sens',`Perception passive ${10+M.sk.perception}`,`<p>Le MJ la compare au DD sans que tu lances de dé, quand tu ne cherches pas activement : piège, embuscade, créature cachée.</p>`+R('Calcul',`10 + Perception (${fmt(M.sk.perception)}) = ${10+M.sk.perception}`)];
+  I.js=['Défense','Jets de sauvegarde',`<p>Tu les lances pour résister à un effet (sort, poison, piège). Tu dois égaler ou dépasser le DD annoncé par le MJ.</p>`+R('À lancer','1d20 + le bonus de la caractéristique demandée')+`<p>Les druides maîtrisent <b>Int (${fmt(M.js.int)})</b> et <b>Sag (${fmt(M.js.sag)})</b>.</p>`];
+  I.arcanes=['Compétence maîtrisée',`Arcanes ${fmt(M.sk.arcanes)}`,`<p>Reconnaître un sort, un objet magique, un symbole ou une créature magique.</p>`+R('À lancer',`1d20 ${fmt(M.sk.arcanes)} (Int + maîtrise)`)];
+  I.discretion=['Compétence maîtrisée',`Discrétion ${fmt(M.sk.discretion)}`,`<p>Te cacher et te déplacer sans bruit.</p>`+R('À lancer',`1d20 ${fmt(M.sk.discretion)} (Dex + maîtrise)`,'Dans la nature : 2d20, garde le meilleur (Cape feuille d\'ombres)')];
+  I.perception=['Compétence maîtrisée',`Perception ${fmt(M.sk.perception)}`,`<p>Repérer ce qui est caché : bruit, mouvement, piège, ennemi embusqué.</p>`+R('À lancer',`1d20 ${fmt(M.sk.perception)} (Sag + maîtrise)`)];
+  I.survie=['Compétence maîtrisée',`Survie ${fmt(M.sk.survie)}`,`<p>Pister, s'orienter, trouver de l'eau ou un abri, prévoir le temps.</p>`+R('À lancer',`1d20 ${fmt(M.sk.survie)} (Sag + maîtrise)`)];
+  I.comp=['Compétences','Autres compétences',`<p>Pour une compétence non maîtrisée, tu ajoutes seulement le modificateur de sa caractéristique.</p>`+L([`<b>Sag ${fmt(M.m.sag)}</b> : Dressage, Intuition, Médecine`,`<b>Int ${fmt(M.m.int)}</b> : Nature, Histoire, Investigation, Religion`,`<b>Dex ${fmt(M.m.dex)}</b> : Acrobaties, Escamotage`,`<b>For ${fmt(M.m.for)}</b> : Athlétisme`,`<b>Cha ${fmt(M.m.cha)}</b> : Tromperie, Intimidation, Représentation, Persuasion`])];
+  I.pv=['Santé',`${M.hp} points de vie`,`<p>Suis tes PV actuels avec − et +, ou tape directement le total. La barre passe au jaune sous la moitié, puis au rouge sous le quart.</p><p>Quand tu tombes à 0 PV, tu es inconscient et tu fais des jets contre la mort.</p>`+R('Jet contre la mort','1d20 à chaque tour : 10+ = réussite, 9 ou moins = échec','3 réussites : stabilisé · 3 échecs : mort','20 naturel : tu reviens à 1 PV')+R('Calcul (valeur fixe)',`Niveau 1 : 8 ${fmt(M.m.con)} · ensuite 5 ${fmt(M.m.con)} par niveau`,`Niveau ${Ls} : ${M.hp} PV`)];
+  I.dv=['Récupération',`Dés de vie ${Ls}d8`,`<p>Pendant un <b>repos court</b> (1 h), tu peux dépenser des dés de vie pour te soigner.</p>`+R('À lancer, par dé dépensé',`1d8 ${fmt(M.m.con)} PV récupérés`)+`<p>Un repos long te rend tous tes PV et tes dés de vie dépensés.</p>`];
+  const wa=fmt(M.m.dex+M.pb),wdm=fmt(M.m.dex);
+  I.arccourt=['Arme à distance','Arc court',`<p>Arme à deux mains, portée 24 m (jusqu'à 96 m avec désavantage).</p>`+R('À lancer',`Attaque : 1d20 ${wa}`,`Dégâts : 1d6 ${wdm} perforant`)];
+  I.arclong=['Arme à distance','Arc long',`<p>Arme lourde à deux mains, portée 45 m (jusqu'à 180 m avec désavantage).</p>`+R('À lancer',`Attaque : 1d20 ${wa}`,`Dégâts : 1d8 ${wdm} perforant`)];
+  I.cimeterre=['Arme de corps à corps','Cimeterre',`<p>Arme <b>finesse</b> (tu utilises ta Dex) et <b>légère</b>.</p>`+R('À lancer',`Attaque : 1d20 ${wa}`,`Dégâts : 1d6 ${wdm} tranchant`)];
+  I.dd=['Magie',`DD des sorts ${M.dd}`,`<p>Quand un de tes sorts impose un jet de sauvegarde, la cible doit faire <b>${M.dd} ou plus</b> pour résister.</p>`+R('Calcul',`8 + maîtrise (${M.pb}) + Sag (${wis}) = ${M.dd}`)];
+  I.att=['Magie',`Attaque de sort ${fmt(M.att)}`,`<p>Pour les sorts qui demandent un jet d'attaque, comme Feu stellaire.</p>`+R('À lancer',`1d20 ${fmt(M.att)}`)];
+  I.slots=['Magie','Emplacements de sorts',`<p>Lancer un sort de niveau 1 ou plus consomme un emplacement. Les sorts mineurs n'en coûtent pas.</p>`+R(`Au niveau ${Ls}`,...M.slots.map((n,i)=>`Niveau ${i+1} : ${n} emplacement${n>1?'s':''}`))+`<p>Tu les récupères tous après un <b>repos long</b>.</p>`];
+  I.soins=['Sort de niveau 1 · toujours préparé','Soins',L(['Incantation : action','Portée : contact','Composantes : V, S'])+R('À lancer',`La cible récupère 2d8 ${fmt(wis)} PV`,`Emplacement niv. 2 : 4d8 ${fmt(wis)}`)];
+  I.rayon[0]='Sort de niveau 2 · toujours préparé';
+  I.feu=['Sort mineur · toujours préparé','Feu stellaire',`<p>Tu lances un éclat de lumière sur une créature ou un objet. Gratuit, à volonté.</p>`+L(['Incantation : action · portée 18 m','Composantes : V, S'])+R('À lancer',`Attaque : 1d20 ${fmt(M.att)}`,`Dégâts : ${M.feu}d8${M.fury==='potent'?' '+fmt(wis):''} radiants`)+`<p>Si tu touches, jusqu'à la fin de ton prochain tour la cible émet une lumière faible sur 3 m et <b>ne peut pas être invisible</b>.</p>`];
+  I.forme=['Capacité de druide','Forme sauvage',L(['<b>Action bonus</b> pour te transformer, action bonus pour revenir',`<b>${M.wsu} utilisations</b> : un repos court en rend 1, un repos long les rend toutes`,`Durée : <b>${M.dur} heure${M.dur>1?'s':''}</b>`,`FP max : ${M.wsCR} · ${M.forms} formes connues`,M.fly?'Formes volantes autorisées':'Pas de forme volante avant le niveau 8'])+R('Ce que tu gardes','Tes PV et dés de vie, ton Int, ta Sag, ton Cha','Tes compétences et JS maîtrisés (tu prends le meilleur bonus)',Ls>=18?'Tous tes sorts (Incantation animale)':'Tes sorts de cercle : tu peux les lancer en animal')];
+  I.pvtemp=['Forme sauvage',`${M.thp} PV temporaires`,`<p>Tu les gagnes à chaque transformation (3 × ton niveau). Les dégâts les retirent en premier, puis entament tes vrais PV.</p>`];
+  I.caforme=['Forme sauvage',`CA ${M.wsac}`,`<p>Cercle de la Lune : ta CA en animal vaut <b>13 + Sag = ${M.wsac}</b>, sauf si celle de l'animal est meilleure.</p>`];
+  I.mains=['Trait d\'Aasimar','Mains guérisseuses',`<p>Action Magie : tu touches une créature et elle récupère des PV. 1 fois par repos long.</p>`+R('À lancer',`${M.pb}d4 PV (autant de d4 que ton bonus de maîtrise)`)];
+  I.revel[2]=I.revel[2].replace(/\+\d+ dégâts une fois par tour/,`${fmt(M.pb)} dégâts une fois par tour`);
+  I.rayonnement=['Révélation céleste','Rayonnement intérieur',`<p>Tu émets une lumière vive sur 3 m et faible sur 3 m de plus.</p>`+R('À la fin de chacun de tes tours',`Chaque créature à 3 m de toi prend ${M.pb} dégâts radiants`,'Attention : alliés compris')];
+  I.voile=['Révélation céleste','Voile nécrotique',`<p>Tes yeux deviennent des puits de ténèbres.</p>`+R('À l\'activation',`Chaque créature à 3 m (sauf tes alliés) : JS de Cha DD ${8+M.pb+M.m.cha}`,'Échec : effrayée jusqu\'à la fin de ton prochain tour')];
+  I.comanimaux=['Druidique · toujours préparé','Communication avec les animaux',`<p>Sort de niveau 1 toujours préparé. Tu connais aussi le <b>druidique</b>, la langue secrète des druides.</p>`+L(['En rituel : aucun emplacement, 10 minutes d\'incantation en plus','Normalement : une action et un emplacement de niveau 1','Pendant 10 minutes, tu comprends les bêtes et tu peux leur parler'])];
+  I.formescercle=['Cercle de la Lune · niveau 3','Formes du cercle',L([`FP max de tes formes : niveau ÷ 3, soit <b>${M.wsCR}</b>`,`CA : 13 + Sag = <b>${M.wsac}</b> si c'est mieux que celle de la bête`,`PV temporaires : 3 × niveau = <b>${M.thp}</b>`])];
+  I.regain=['Druide · niveau 5','Regain sauvage',L(['Une fois par tour, si tu n\'as plus de Forme sauvage, dépense un emplacement de sort pour en récupérer une','Une fois par repos long, dépense une Forme sauvage pour récupérer un emplacement de niveau 1'])];
+  I.formesam=['Cercle de la Lune · niveau 6','Formes du cercle améliorées',L(['<b>Radiance lunaire</b> : en Forme sauvage, tes attaques peuvent infliger des dégâts radiants au lieu de leur type normal, au choix à chaque touche',`<b>Robustesse accrue</b> : ta Sagesse s'ajoute à tes JS de Constitution (JS de Con ${fmt(M.js.con)})`])];
+  I.fureur=['Druide · niveau 7','Fureur élémentaire',`<p>Ton choix : <b>${M.fury==='potent'?'Incantation puissante':M.fury==='primal'?'Frappe primitive':'à faire'}</b></p>`+L(['<b>Incantation puissante</b> : ton mod. de Sagesse s\'ajoute aux dégâts de tes sorts mineurs de druide','<b>Frappe primitive</b> : une fois par tour, +1d8 dégâts de froid, feu, foudre ou tonnerre sur une attaque d\'arme ou de bête'])];
+  I.foulee=['Cercle de la Lune · niveau 10','Foulée sélène',L(['Action bonus : téléporte-toi jusqu\'à 9 m vers un espace libre que tu vois',' Avantage à ta prochaine attaque ce tour-ci',`Utilisations : mod. de Sagesse (${Math.max(1,wis)}) par repos long, ou un emplacement de niveau 2+ par utilisation`])];
+  I.lunaire=['Cercle de la Lune · niveau 14','Forme lunaire',L(['<b>Radiance lunaire améliorée</b> : une fois par tour, +2d10 dégâts radiants quand une attaque en Forme sauvage touche','<b>Clair de lune partagé</b> : la Foulée sélène peut emmener une créature consentante à 3 m de toi'])];
+  I.fureur2=['Druide · niveau 15','Fureur élémentaire améliorée',L(['Incantation puissante : +90 m de portée pour tes sorts mineurs de druide d\'au moins 3 m','Frappe primitive : les dégâts passent à 2d8'])];
+  I.incanimale=['Druide · niveau 18','Incantation animale',`<p>Tu peux lancer tes sorts en Forme sauvage, sauf ceux dont la composante matérielle a un coût ou est consommée.</p>`];
+  const boon=Object.values(P.ch).find(c=>c.boon);
+  I.faveur=['Druide · niveau 19','Faveur épique',`<p>Ton choix : <b>${boon?escH(boon.boon):'à faire'}</b></p><p>Un don de faveur épique, ou un autre don auquel tu as accès.</p>`];
+  I.archi=['Druide · niveau 20','Archidruide',L(['<b>Forme sauvage éternelle</b> : si tu n\'as plus de Forme sauvage quand tu lances l\'initiative, tu en récupères une','<b>Magicien de la nature</b> : une fois par repos long, convertis des Formes sauvages en un emplacement de sort (2 niveaux par utilisation)','<b>Longévité</b> : tu ne vieillis que d\'un an tous les dix ans'])];
+  I.invanimaux=['Sort de cercle · niveau 5','Invocation d\'animaux',`<p>Sort de niveau 3 toujours préparé, lançable en Forme sauvage.</p>`+T('Consulte le Manuel des joueurs 2024 pour son effet exact.')];
+  I.fontaine=['Sort de cercle · niveau 7','Fontaine de lune',`<p>Sort de niveau 4 toujours préparé, lançable en Forme sauvage.</p>`+T('Consulte le Manuel des joueurs 2024 pour son effet exact.')];
+  I.soinsgroupe=['Sort de cercle · niveau 9','Soins de groupe',`<p>Sort de niveau 5 toujours préparé, lançable en Forme sauvage.</p>`+T('Consulte le Manuel des joueurs 2024 pour son effet exact.')];
+  const asis=Object.entries(P.ch).filter(([l,c])=>+l<=Ls&&(c.asi||c.feat)).map(([l,c])=>`Niveau ${l} : ${c.feat?'don '+escH(c.feat):Object.entries(c.asi).map(([a,v])=>'+'+v+' '+SA[a]).join(', ')}`);
+  I.amelio=['Dons de niveau','Amélioration de caractéristique',L(['Niveau 4 : +1 Sag, +1 Con',...asis])];
+  const nx=Ls<20?XPT[Ls]:null,cur=XPT[Ls-1],pend=lvOf(P.xp)>P.lvl;
+  I.xp=['Progression',`${nf(P.xp)} XP · niveau ${Ls}`,
+   (nx?`<div class="xpbar2"><b style="width:${Math.min(100,Math.max(0,(P.xp-cur)/(nx-cur)*100))}%"></b></div><p>Niveau ${Ls+1} à <b>${nf(nx)} XP</b> : il te manque <b>${nf(Math.max(0,nx-P.xp))} XP</b>.</p>`:`<p>Niveau maximum atteint.</p>`)+
+   (pend?`<button class="lvlup" data-lvlup style="margin:6px 0 10px"><span class="num">Niveau ${lvOf(P.xp)} atteint !</span><span>Mettre à jour la fiche</span></button>`:'')+
+   `<div class="lbl" style="margin-top:12px">Ajouter des XP</div><form class="xpadd" data-xpform><input id="xpin" type="number" inputmode="numeric" min="1" placeholder="XP gagnés" aria-label="XP gagnés"><button class="btn main" type="submit">Ajouter</button></form>`+
+   `<div class="xpq">${[50,100,200,500,1000].map(v=>`<button class="btn" type="button" data-xq="${v}">+${nf(v)}</button>`).join('')}</div>`+
+   `<details class="pal"><summary>Corriger le total d'XP</summary><form class="xpadd" data-xpfix><input class="fixin" id="xpfix" type="number" inputmode="numeric" min="0" value="${P.xp}" aria-label="Total d'XP"><button class="btn" type="submit">Enregistrer</button></form><p style="font-size:13.5px">Si le nouveau total fait redescendre de niveau, les choix faits aux niveaux supérieurs sont annulés.</p></details>`+
+   `<details class="pal"><summary>Paliers d'XP</summary><table class="xtab"><tbody>${XPT.map((x,i)=>`<tr class="${i+1===Ls?'me':''}"><th scope="row">Niveau ${i+1}</th><td>${nf(x)} XP</td><td>Maîtrise ${fmt(Math.ceil((i+1)/4)+1)}</td></tr>`).join('')}</tbody></table></details>`];
+  /* sorts choisis */
+  [...P.cant,...P.prep,...P.ic,...P.is].forEach(en=>{const s=SPL[en];if(!s)return;I['sp_'+slug(en)]=[s.l?`Sort de niveau ${s.l}`:'Sort mineur',s.fr,`<p>Nom anglais : <b>${s.en}</b></p>`+T('Description complète : Manuel des joueurs 2024, ou cherche le sort sur AideDD.')];});
+}
+function chips(arr){return arr.map(en=>{const s=SPL[en];return s?`<button class="i" data-i="sp_${slug(en)}">${s.fr}</button>`:'';}).join('');}
+function render(){
+  const M=model(P,P.lvl);
+  window.malachHpMax=M.hp;
+  setV('lvl',M.lvl);setV('xp',nf(P.xp));
+  const nx=M.lvl<20?XPT[M.lvl]:null,cur=XPT[M.lvl-1];
+  document.querySelectorAll('[data-v="xpbar"]').forEach(b=>b.style.width=(nx?Math.min(100,Math.max(0,(P.xp-cur)/(nx-cur)*100)):100)+'%');
+  setV('xpnext',nx?`niveau ${M.lvl+1} à ${nf(nx)}`:'niveau maximum');
+  for(const a in M.s){setV('s_'+a,M.s[a]);setV('m_'+a,fmt(M.m[a]));setV('js_'+a,fmt(M.js[a]));}
+  setV('pb',fmt(M.pb));setV('init',fmt(M.m.dex));setV('passive',10+M.sk.perception);
+  ['arcanes','discretion','perception','survie'].forEach(k=>setV('sk_'+k,fmt(M.sk[k])));
+  setV('comprow',`Dressage ${fmt(M.sk.dressage)} · Intuition ${fmt(M.sk.intuition)} · Médecine ${fmt(M.sk.medecine)} · Nature ${fmt(M.sk.nature)} · Histoire ${fmt(M.sk.histoire)} · Investigation ${fmt(M.sk.investigation)} · Religion ${fmt(M.sk.religion)} · Acrobaties ${fmt(M.sk.acrobaties)} · Escamotage ${fmt(M.sk.escamotage)} · Athlétisme ${fmt(M.sk.athletisme)} · Tromperie, Intimidation, Représentation, Persuasion ${fmt(M.m.cha)}`);
+  setV('hp',M.hp);setV('hd',M.lvl+'d8');setV('watk',fmt(M.m.dex+M.pb));setV('wd6','1d6'+fmt(M.m.dex));setV('wd8','1d8'+fmt(M.m.dex));
+  setV('dd',M.dd);setV('att',fmt(M.att));setV('slots',slotTxt(M.slots));
+  setV('wsrow',`Action bonus · ${M.wsu} utilisations (repos court : 1, repos long : toutes) · durée ${M.dur} h · FP max ${M.wsCR} · ${M.fly?'formes volantes autorisées':'pas de vol avant le niveau 8'}`);
+  setV('wsthp',M.thp);setV('wsac',M.wsac);setV('hhd',M.pb+'d4');setV('pbp',fmt(M.pb));
+  const circ=document.getElementById('circle');circ.querySelectorAll('[data-extra]').forEach(e=>e.remove());
+  CIRC.filter(c=>c[0]<=M.lvl).forEach(([l,id,n])=>circ.insertAdjacentHTML('beforeend',`<button class="i pro" data-extra data-i="${id}">${n}</button>`));
+  document.getElementById('feats').innerHTML=FEATS.filter(f=>f[0]<=M.lvl).map(([l,id,n])=>`<button class="i" data-i="${id}">${n}</button>`).join('');
+  const forms=(P.ch[8]&&M.lvl>=8?P.ch[8].forms||[]:[]).filter(Boolean);
+  document.getElementById('xforms').innerHTML=forms.map((n,i)=>{I['fx'+i]=['Forme sauvage · ajoutée au niveau 8',n,`<p>Forme choisie au niveau 8 (FP max ${M.wsCR}, vol autorisé).</p>`+T('Note son profil (vitesse, attaques) avec ton MJ.')];return `<tr><th scope="row"><button class="i" data-i="fx${i}">${escH(n)}</button></th><td>Nouvelle forme</td></tr>`;}).join('');
+  const dx=Object.entries(P.ch).filter(([l,c])=>+l<=M.lvl&&(c.asi||c.feat||c.boon||c.fury));
+  document.getElementById('donsx').innerHTML=dx.map(([l,c])=>c.fury?'':`<button class="i row" data-i="${c.boon?'faveur':'amelio'}"><b>${c.boon?'Faveur épique':c.feat?'Don':'Amélioration de caractéristique'} :</b> ${c.boon?escH(c.boon)+(c.boonStat?' (+1 '+SA[c.boonStat]+')':''):c.feat?escH(c.feat):Object.entries(c.asi).map(([a,v])=>'+'+v+' '+SA[a]).join(', ')} (niveau ${l})</button>`).join('');
+  const sb=document.getElementById('spellbox');
+  const miss=(n,t)=>n<t?` <span class="miss">${t-n} à choisir</span>`:'';
+  sb.innerHTML=`<div class="sub">Sorts mineurs de druide (${P.cant.length}/${M.cant})${miss(P.cant.length,M.cant)}<button class="btn" data-pick="cant">Choisir</button></div><div class="tags">${chips(P.cant)}</div>`+
+   `<div class="sub">Sorts préparés (${P.prep.length}/${M.prep})${miss(P.prep.length,M.prep)}<button class="btn" data-pick="prep">Choisir</button></div><div class="tags">${chips(P.prep)}</div>`+
+   `<div class="sub">Initié à la magie (${P.ic.length+P.is.length}/3)${miss(P.ic.length+P.is.length,3)}<button class="btn" data-pick="init">Choisir</button></div><div class="tags">${chips([...P.ic,...P.is])}</div>`;
+  const pend=lvOf(P.xp)>P.lvl;const lu=document.getElementById('lvlup');lu.hidden=!pend;if(pend)document.getElementById('lvlupt').textContent=`Niveau ${lvOf(P.xp)} atteint !`;
+  infos(M);
+  if(window.malachInvShow)window.malachInvShow();
+}
+/* ===== Sélecteur de sorts ===== */
+function chooser(box,{levels,sel,max,title,exclude=[]}){
+  let q='';const draw=()=>{
+    const n=sel.length;
+    box.innerHTML=`<div class="ch"><h3>${title}</h3><p>Choisis <b>${max}</b> sort${max>1?'s':''} : <span class="cnt">${n} / ${max}</span></p><input class="srch" type="search" placeholder="Rechercher un sort" aria-label="Rechercher un sort" value="${escH(q)}">`+
+    levels.map(l=>{const g=SP[l].filter(([fr,en])=>!exclude.includes(en)&&(!q||(fr+' '+en).toLowerCase().includes(q.toLowerCase())));if(!g.length)return'';
+      return `<div class="lv">${l?'Niveau '+l:'Sorts mineurs'}</div><div class="grid">${g.map(([fr,en])=>{const on=sel.includes(en),off=!on&&n>=max;return `<label class="${on?'on':''} ${off?'off':''}"><input type="checkbox" data-en="${escH(en)}" ${on?'checked':''} ${off?'disabled':''}><span>${fr}<small>${en}</small></span></label>`;}).join('')}</div>`;}).join('')+`</div>`;
+    const s=box.querySelector('.srch');s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const ns=box.querySelector('.srch');ns.focus();ns.setSelectionRange(p,p);});
+    box.querySelectorAll('input[data-en]').forEach(c=>c.addEventListener('change',()=>{const en=c.dataset.en;if(c.checked){if(!sel.includes(en)&&sel.length<max)sel.push(en);}else{const i=sel.indexOf(en);if(i>=0)sel.splice(i,1);}draw();}));
+  };draw();
+}
+/* ===== Fenêtre plein écran (montée de niveau, choix de sorts) ===== */
+const wiz=document.getElementById('wiz'),wizin=document.getElementById('wizin');
+let wizLast=null;
+function wizOpen(){wizLast=document.activeElement;wiz.hidden=false;document.body.style.overflow='hidden';if(sheet.classList.contains('open'))close();setTimeout(()=>{const h=document.getElementById('wizt');if(h){h.setAttribute('tabindex','-1');h.focus();}},30);}
+function wizClose(){wiz.hidden=true;document.body.style.overflow='';wizin.innerHTML='';if(wizLast&&wizLast.focus)wizLast.focus();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wiz.hidden)wizClose();});
+function pickSpells(kind){
+  const M=model(P,P.lvl);
+  const D={cant:[...P.cant],prep:[...P.prep],ic:[...P.ic],is:[...P.is]};
+  const circ=['Cure Wounds','Moonbeam','Starry Wisp','Speak with Animals','Conjure Animals','Fount of Moonlight','Mass Cure Wounds'];
+  wizin.innerHTML=`<div class="top"><h2 id="wizt">${kind==='cant'?'Sorts mineurs':kind==='prep'?'Sorts préparés':'Initié à la magie'}</h2><button class="x" aria-label="Fermer">×</button></div><div class="card" id="pk1"></div>${kind==='init'?'<div class="card" id="pk2"></div>':''}<p class="err" id="perr" hidden></p><div class="nav"><button class="btn" data-cancel>Annuler</button><button class="btn main" data-ok>Enregistrer</button></div>`;
+  if(kind==='cant')chooser(document.getElementById('pk1'),{levels:[0],sel:D.cant,max:M.cant,title:'Sorts mineurs de druide',exclude:D.ic});
+  if(kind==='prep'){chooser(document.getElementById('pk1'),{levels:[...Array(M.maxsl)].map((_,i)=>i+1),sel:D.prep,max:M.prep,title:'Sorts préparés',exclude:[...circ,...D.is]});wizin.querySelector('#pk1').insertAdjacentHTML('afterbegin',`<p style="margin-top:0">Les sorts de cercle et Communication avec les animaux sont toujours préparés en plus. Tu peux changer cette liste à chaque repos long.</p>`);}
+  if(kind==='init'){chooser(document.getElementById('pk1'),{levels:[0],sel:D.ic,max:2,title:'2 sorts mineurs de druide',exclude:D.cant});chooser(document.getElementById('pk2'),{levels:[1],sel:D.is,max:1,title:'1 sort de niveau 1 (1 fois par repos long sans emplacement)',exclude:[...circ,...D.prep]});}
+  wizin.querySelector('.x').onclick=wizClose;wizin.querySelector('[data-cancel]').onclick=wizClose;
+  wizin.querySelector('[data-ok]').onclick=()=>{Object.assign(P,D);psave();render();wizClose();};
+  wizOpen();
+}
+/* ===== Assistant de montée de niveau ===== */
+function levelUp(){
+  const target=lvOf(P.xp);if(target<=P.lvl)return;
+  const D=JSON.parse(JSON.stringify(P));const levels=[];for(let l=P.lvl+1;l<=target;l++)levels.push(l);
+  let i=0;const circ=['Cure Wounds','Moonbeam','Starry Wisp','Speak with Animals','Conjure Animals','Fount of Moonlight','Mass Cure Wounds'];
+  const step=()=>{
+    let warned=false;const L=levels[i],A=model(D,L-1),B=model(D,L);D.ch[L]=D.ch[L]||{};const c=D.ch[L];
+    const auto=[`<b>Points de vie max</b> : ${A.hp} → ${B.hp} (+${B.hp-A.hp})`];
+    if(B.pb!==A.pb)auto.push(`<b>Bonus de maîtrise</b> : ${fmt(A.pb)} → ${fmt(B.pb)} (attaques, DD ${B.dd}, compétences et JS maîtrisés)`);
+    if(slotTxt(A.slots)!==slotTxt(B.slots))auto.push(`<b>Emplacements de sorts</b> : ${slotTxt(B.slots)}${B.maxsl>A.maxsl?` (nouveau : niveau ${B.maxsl})`:''}`);
+    if(B.wsu!==A.wsu)auto.push(`<b>Forme sauvage</b> : ${B.wsu} utilisations`);
+    if(B.wsCR!==A.wsCR)auto.push(`<b>FP max des formes</b> : ${B.wsCR}`);
+    auto.push(`<b>PV temporaires en Forme sauvage</b> : ${B.thp}`);
+    if(B.dur!==A.dur)auto.push(`<b>Durée de la Forme sauvage</b> : ${B.dur} h`);
+    if(B.fly&&!A.fly)auto.push('<b>Formes volantes</b> désormais autorisées');
+    if(B.feu!==A.feu)auto.push(`<b>Feu stellaire</b> : ${B.feu}d8 radiants`);
+    FEATS.filter(f=>f[0]===L).forEach(f=>auto.push(`<b>Nouvelle capacité</b> : ${f[2]}`));
+    CIRC.filter(f=>f[0]===L).forEach(f=>auto.push(`<b>Nouveau sort de cercle</b> : ${f[2]}`));
+    wizin.innerHTML=`<div class="top"><h2 id="wizt">Niveau ${L}</h2><button class="x" aria-label="Fermer sans enregistrer">×</button></div>
+    ${levels.length>1?`<div class="steps">${levels.map((l,k)=>`<span class="${k===i?'cur':k<i?'done':''}">Niv. ${l}</span>`).join('')}</div>`:''}
+    <div class="card"><h3>Ce qui change automatiquement</h3><ul class="auto">${auto.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+    ${L===7?`<div class="card"><h3>Fureur élémentaire : choisis une option</h3><label class="opt"><input type="radio" name="fury" value="potent" ${c.fury==='potent'?'checked':''}><span><b>Incantation puissante</b><br>Ta Sagesse s'ajoute aux dégâts de tes sorts mineurs de druide (Feu stellaire ${B.feu}d8 ${fmt(B.m.sag)}).</span></label><label class="opt"><input type="radio" name="fury" value="primal" ${c.fury==='primal'?'checked':''}><span><b>Frappe primitive</b><br>Une fois par tour, +1d8 dégâts de froid, feu, foudre ou tonnerre sur une attaque d'arme ou de bête.</span></label></div>`:''}
+    ${ASIL.includes(L)?`<div class="card"><h3>Amélioration de caractéristique ou don</h3>
+      <label class="opt"><input type="radio" name="asim" value="two" ${c.asi&&Object.keys(c.asi).length===1?'checked':''}><span><b>+2</b> à une caractéristique</span></label>
+      <label class="opt"><input type="radio" name="asim" value="one" ${c.asi&&Object.keys(c.asi).length===2?'checked':''}><span><b>+1</b> à deux caractéristiques</span></label>
+      <label class="opt"><input type="radio" name="asim" value="feat" ${c.feat?'checked':''}><span><b>Un don</b> (à la place)</span></label>
+      <div id="asibox"></div></div>`:''}
+    ${L===19?`<div class="card"><h3>Faveur épique</h3><p>Écris le don choisi (par exemple Faveur du voyage dimensionnel).</p><input class="wtxt" id="boon" value="${escH(c.boon||'')}" placeholder="Nom du don"><div class="asirow"><label>+1 à une caractéristique (facultatif, max 30)<select id="boonst"><option value="">Aucune</option>${Object.keys(SN).map(a=>`<option value="${a}" ${c.boonStat===a?'selected':''}>${SN[a]}</option>`).join('')}</select></label></div></div>`:''}
+    ${L===8?`<div class="card"><h3>Forme sauvage : 2 nouvelles formes</h3><p>Tu connais maintenant 8 formes, volantes comprises (FP max ${B.wsCR}). Écris les deux nouvelles, ou laisse vide pour décider plus tard.</p><input class="wtxt" id="f1" placeholder="Ex. : Aigle géant" value="${escH((c.forms||[])[0]||'')}" style="margin-bottom:8px"><input class="wtxt" id="f2" placeholder="Ex. : Panthère" value="${escH((c.forms||[])[1]||'')}"></div>`:''}
+    ${B.cant>D.cant.length?`<div class="card" id="wc"></div>`:''}
+    ${B.prep>D.prep.length||B.maxsl>A.maxsl?`<div class="card" id="wp"></div>`:''}
+    <p class="err" id="werr" hidden></p>
+    <div class="nav"><button class="btn" data-prev ${i===0?'hidden':''}>Précédent</button><button class="btn main" data-next>${i===levels.length-1?'Valider et mettre à jour':'Niveau suivant'}</button></div>`;
+    const asibox=document.getElementById('asibox');
+    const drawAsi=()=>{if(!asibox)return;const mode=(wizin.querySelector('input[name=asim]:checked')||{}).value;const opts=a=>Object.keys(SN).map(k=>`<option value="${k}" ${a===k?'selected':''} ${B.s[k]>=20&&a!==k?'disabled':''}>${SN[k]} (${A.s[k]})</option>`).join('');const ks=c.asi?Object.keys(c.asi):[];
+      asibox.innerHTML=mode==='two'?`<div class="asirow"><label>Caractéristique<select id="a1">${opts(ks[0]||'sag')}</select></label></div>`:mode==='one'?`<div class="asirow"><label>Première<select id="a1">${opts(ks[0]||'sag')}</select></label><label>Seconde<select id="a2">${opts(ks[1]||'con')}</select></label></div>`:mode==='feat'?`<input class="wtxt" id="feat" placeholder="Nom du don" value="${escH(c.feat||'')}">`:'';};
+    wizin.querySelectorAll('input[name=asim]').forEach(r=>r.addEventListener('change',drawAsi));drawAsi();
+    if(document.getElementById('wc'))chooser(document.getElementById('wc'),{levels:[0],sel:D.cant,max:B.cant,title:`Sorts mineurs : ${B.cant} au total`,exclude:D.ic});
+    if(document.getElementById('wp')){chooser(document.getElementById('wp'),{levels:[...Array(B.maxsl)].map((_,k)=>k+1),sel:D.prep,max:B.prep,title:`Sorts préparés : ${B.prep} au total`,exclude:[...circ,...D.is]});document.getElementById('wp').insertAdjacentHTML('afterbegin','<p style="margin-top:0">Coche les sorts à ajouter. Tu peux aussi en décocher pour les échanger.</p>');}
+    const collect=()=>{const e=[],soft=[];
+      if(L===7){const v=(wizin.querySelector('input[name=fury]:checked')||{}).value;if(!v)e.push('Choisis une option de Fureur élémentaire.');else c.fury=v;}
+      if(ASIL.includes(L)){const mode=(wizin.querySelector('input[name=asim]:checked')||{}).value;delete c.asi;delete c.feat;
+        if(mode==='two'){const a=document.getElementById('a1').value;if(A.s[a]+2>20)e.push(`${SN[a]} ne peut pas dépasser 20.`);else c.asi={[a]:2};}
+        else if(mode==='one'){const a=document.getElementById('a1').value,b=document.getElementById('a2').value;if(a===b)e.push('Choisis deux caractéristiques différentes.');else if(A.s[a]>=20||A.s[b]>=20)e.push('Une caractéristique ne peut pas dépasser 20.');else c.asi={[a]:1,[b]:1};}
+        else if(mode==='feat'){const f=document.getElementById('feat').value.trim();if(!f)e.push('Écris le nom du don.');else c.feat=f;}
+        else e.push('Choisis une amélioration de caractéristique ou un don.');}
+      if(L===19){c.boon=document.getElementById('boon').value.trim();c.boonStat=document.getElementById('boonst').value;if(!c.boon)e.push('Écris le nom de la faveur épique.');}
+      if(L===8)c.forms=[document.getElementById('f1').value.trim(),document.getElementById('f2').value.trim()];
+      if(document.getElementById('wc')&&D.cant.length<B.cant)soft.push(`${B.cant-D.cant.length} sort(s) mineur(s)`);
+      if(document.getElementById('wp')&&D.prep.length<B.prep)soft.push(`${B.prep-D.prep.length} sort(s) préparé(s)`);
+      const er=document.getElementById('werr');
+      if(!e.length&&soft.length&&!warned){warned=true;e.push(`Il reste ${soft.join(' et ')} à choisir. Appuie encore une fois pour continuer : tu pourras les choisir plus tard dans la section Magie.`);}
+      er.hidden=!e.length;er.innerHTML=e.join('<br>');if(e.length)er.scrollIntoView({block:'center'});return !e.length;};
+    wizin.querySelector('.x').onclick=wizClose;
+    const pv=wizin.querySelector('[data-prev]');if(pv)pv.onclick=()=>{i--;step();wiz.scrollTo(0,0);};
+    wizin.querySelector('[data-next]').onclick=()=>{if(!collect())return;
+      if(i<levels.length-1){i++;step();wiz.scrollTo(0,0);setTimeout(()=>document.getElementById('wizt').focus(),20);return;}
+      const before=model(P,P.lvl).hp;D.lvl=target;Object.assign(P,D);psave();render();const after=model(P,P.lvl).hp;
+      if(window.malachPvAdd)window.malachPvAdd(after-before);
+      wizClose();
+      const xb=document.querySelector('header .xp');if(xb)open('xp',xb);};
+  };
+  step();wizOpen();
+}
+document.getElementById('lvlup').addEventListener('click',levelUp);
+document.getElementById('spellbox').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)pickSpells(b.dataset.pick);});
+/* panneau XP : ajout, correction, montée de niveau */
+const refreshXp=()=>{render();const xb=document.querySelector('header .xp');if(sheet.classList.contains('open')&&xb)open('xp',xb);};
+function revert(){const L=lvOf(P.xp);if(L>=P.lvl)return;for(const k in P.ch)if(+k>L)delete P.ch[k];P.lvl=L;const M=model(P,L);P.cant=P.cant.slice(0,M.cant);P.prep=P.prep.filter(en=>SPL[en]&&SPL[en].l<=M.maxsl).slice(0,M.prep);}
+document.getElementById('sb').addEventListener('click',e=>{
+  const q=e.target.closest('[data-xq]');if(q){P.xp+=+q.dataset.xq;psave();refreshXp();return;}
+  if(e.target.closest('[data-lvlup]'))levelUp();});
+document.getElementById('sb').addEventListener('submit',e=>{
+  if(e.target.matches('[data-xpform]')){e.preventDefault();const v=Math.floor(+document.getElementById('xpin').value||0);if(v>0){P.xp+=v;psave();refreshXp();}}
+  if(e.target.matches('[data-xpfix]')){e.preventDefault();const v=Math.max(0,Math.floor(+document.getElementById('xpfix').value||0));P.xp=v;revert();psave();refreshXp();}});
+render();
+
 }
 </script>
 <script>
