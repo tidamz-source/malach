@@ -129,6 +129,7 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <button class="i" data-i="dv"><div class="k">DÉS DE VIE</div><div class="n num">4d8</div></button>
 <button class="i" data-i="inspi"><div class="k">INSPIRATION</div><div class="n num">✓</div></button>
 </div>
+<div class="ctr" style="margin:0 0 10px"><span class="nm"><button class="i" data-i="pv" style="font-weight:600">PV actuels</button> <span id="pvbar" style="display:block;height:6px;border-radius:3px;background:var(--deep);margin-top:4px"><b style="display:block;height:6px;border-radius:3px;background:var(--moss);width:100%"></b></span></span><button class="pm" data-k="pv" data-d="-1" aria-label="Retirer 1 PV">−</button><input id="c-pv" data-k="pv" type="number" inputmode="numeric" min="0" max="35" aria-label="Points de vie actuels"><button class="pm" data-k="pv" data-d="1" aria-label="Ajouter 1 PV">+</button><span style="color:var(--mute);font-size:15px">/ 35</span></div>
 <button class="i row" data-i="ca"><b>CA :</b> selon ton armure, +2 avec le bouclier</button>
 <table style="margin-top:8px">
 <thead><tr><th scope="col" style="width:34%">Arme</th><th scope="col" style="width:26%">Attaque</th><th scope="col" style="width:40%">Dégâts</th></tr></thead>
@@ -281,7 +282,7 @@ discretion:['Compétence maîtrisée','Discrétion +3',`<p>Te cacher et te dépl
 perception:['Compétence maîtrisée','Perception +6',`<p>Repérer ce qui est caché : bruit, mouvement, piège, ennemi embusqué.</p>`+R('À lancer','1d20 + 6 (Sag + maîtrise)')+T('Ta meilleure compétence, avec Survie.')],
 survie:['Compétence maîtrisée','Survie +6',`<p>Pister, s'orienter, trouver de l'eau ou un abri, prévoir le temps. Parfait pour un Guide.</p>`+R('À lancer','1d20 + 6 (Sag + maîtrise)')],
 comp:['Compétences','Autres compétences',`<p>Pour une compétence non maîtrisée, tu ajoutes seulement le modificateur de sa caractéristique.</p>`+L(['<b>Sag +4</b> : Dressage, Intuition, Médecine','<b>Int +1</b> : Nature, Histoire, Investigation, Religion','<b>Dex +1</b> : Acrobaties, Escamotage','<b>For +0</b> : Athlétisme','<b>Cha −1</b> : Tromperie, Intimidation, Représentation, Persuasion'])+R('À lancer','1d20 + le bonus indiqué')],
-pv:['Santé','35 points de vie',`<p>Quand tu tombes à 0 PV, tu es inconscient et tu fais des jets contre la mort.</p>`+R('Jet contre la mort','1d20 à chaque tour : 10+ = réussite, 9 ou moins = échec','3 réussites : stabilisé · 3 échecs : mort','20 naturel : tu reviens à 1 PV')+T('En Forme sauvage, tu gardes tes 35 PV et tu gagnes 12 PV temporaires par-dessus.')],
+pv:['Santé','35 points de vie',`<p>Suis tes PV actuels avec − et +, ou tape directement le total. La barre passe au jaune sous la moitié, puis au rouge sous le quart. La valeur reste enregistrée sur cet appareil.</p><p>Quand tu tombes à 0 PV, tu es inconscient et tu fais des jets contre la mort.</p>`+R('Jet contre la mort','1d20 à chaque tour : 10+ = réussite, 9 ou moins = échec','3 réussites : stabilisé · 3 échecs : mort','20 naturel : tu reviens à 1 PV')+T('En Forme sauvage, tu gardes tes 35 PV et tu gagnes 12 PV temporaires par-dessus.')],
 dv:['Récupération','Dés de vie 4d8',`<p>Pendant un <b>repos court</b> (1 h), tu peux dépenser des dés de vie pour te soigner.</p>`+R('À lancer, par dé dépensé','1d8 + 3 (Con) PV récupérés')+`<p>Un repos long te rend tous tes PV et tes dés de vie dépensés.</p>`],
 inspi:['Bonus','Inspiration héroïque',`<p>Tu peux la dépenser pour <b>relancer un dé</b> juste après l'avoir lancé. Tu gardes le nouveau résultat.</p>`+T('Tu ne peux en avoir qu\'une à la fois : utilise-la avant d\'en regagner une.')],
 ca:['Défense','Classe d\'armure',`<p>Le résultat qu'un ennemi doit atteindre pour te toucher. Elle dépend de l'armure portée.</p>`+L(['Sans armure : 10 + 1 = 11','Armure de cuir : 11 + 1 = 12','Armure de peau : 12 + 1 = 13','Chemise de mailles : 13 + 1 = 14','Bouclier : +2 en plus'])+T('En Forme sauvage, ta CA est 17 (13 + Sag) si c\'est mieux que celle de l\'animal.')],
@@ -325,13 +326,14 @@ couchage:['Équipement','Sac de couchage',`<p>Pour dormir à la belle étoile pe
 tente:['Équipement','Tente',`<p>Un abri pour deux personnes contre la pluie et le vent.</p>`],
 amelio:['Don de niveau 4','Amélioration de caractéristique',`<p>Tu as gagné +1 en Sagesse (17 → 18) et +1 en Constitution (15 → 16).</p>`+L(['Sag 18 : mod. +4, donc DD 14 et attaque +6','Con 16 : mod. +3, donc +1 PV par niveau (+4 PV)'])]
 };
-const KEY='malach-inventaire',DEF={po:57,pa:0,pc:0,fl:20,pot:1};
+const KEY='malach-inventaire',DEF={po:57,pa:0,pc:0,fl:20,pot:1,pv:35},MAX={pv:35};
+const clamp=(k,v)=>Math.min(MAX[k]??Infinity,Math.max(0,Math.floor(+v||0)));
 let inv={...DEF};try{inv={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(inv))}catch(e){}};
-const show=()=>{for(const k in DEF){const el=document.getElementById('c-'+k);if(el)el.value=inv[k]}};
+const show=()=>{for(const k in DEF){const el=document.getElementById('c-'+k);if(el)el.value=inv[k]}const pb=document.querySelector('#pvbar b');if(pb){const r=inv.pv/35;pb.style.width=(r*100)+'%';pb.style.background=r>.5?'#a7c47f':r>.25?'#e0b25c':'#e07a5f'}};
 show();
-document.addEventListener('click',e=>{const b=e.target.closest('button.pm');if(!b)return;const k=b.dataset.k;inv[k]=Math.max(0,(+inv[k]||0)+(+b.dataset.d));save();show();});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in DEF))return;inv[k]=Math.max(0,Math.floor(+e.target.value||0));save();show();});
+document.addEventListener('click',e=>{const b=e.target.closest('button.pm');if(!b)return;const k=b.dataset.k;inv[k]=clamp(k,(+inv[k]||0)+(+b.dataset.d));save();show();});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in DEF))return;inv[k]=clamp(k,e.target.value);save();show();});
 const sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
 let last=null;
 function open(id,btn){const d=I[id];if(!d)return;
