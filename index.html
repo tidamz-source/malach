@@ -41,7 +41,7 @@ header .pic{flex:none;width:118px;height:118px;padding:0;border-radius:50%;borde
 .bar{height:8px;border-radius:4px;background:var(--deep);margin:6px 0 4px}.bar b{display:block;height:8px;border-radius:4px;background:var(--moss)}
 .hint{display:flex;align-items:center;gap:10px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 16px;color:var(--soft);font-size:15px;margin:0}
 </style>
-<div class="wrap">
+<div class="wrap" id="v-fiche">
 <header>
 <div class="id">
 <button class="i pic" data-i="portrait" aria-label="Voir le portrait de Malach"><img src="img/portrait-tete.jpg" alt="" width="118" height="118"></button>
@@ -231,10 +231,58 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <p style="margin:0;font-size:13px;color:#a9b495;text-align:center">PV calculés avec la valeur fixe. Si ta table tire les PV aux dés, garde ton total et ajoute +4 pour la nouvelle Con. Règles D&amp;D 2024.</p>
 </div>
 
+
 <style>
-#veil{position:fixed;inset:0;background:rgba(6,12,9,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+#v-notes .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#v-notes h1{margin:0;font-size:clamp(36px,6vw,52px);line-height:1.05;font-weight:600}
+.btn{font:600 15px 'Work Sans',system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--moss);border-color:var(--moss);color:#15231b}
+.btn.warn{border-color:#8a4a3c;color:#f0b3a5;background:none}
+.btn.warn.sure{background:#e07a5f;border-color:#e07a5f;color:#15231b}
+.btn:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+#nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+#nl button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:96px}
+#nl button:hover{border-color:var(--moss)}
+#nl .t{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;color:var(--hi)}
+#nl .x{color:var(--soft);font-size:14.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#nl .d{color:var(--mute);font-size:13px;margin-top:auto}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;color:var(--soft)}
+#ne{display:flex;flex-direction:column;gap:12px}
+#ne .nbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ne .when{color:var(--mute);font-size:13px;margin-right:auto}
+#ne input,#ne textarea{width:100%;font:16px/1.55 'Work Sans',system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#ne input{font:600 22px 'Fraunces',Georgia,serif}
+#ne textarea{min-height:55vh;resize:vertical}
+#ne input:focus-visible,#ne textarea:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#101b15;border-top:1px solid var(--line)}
+#nav button{flex:0 1 180px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border:0;border-radius:14px;background:none;color:var(--mute);font:600 13px 'Work Sans',system-ui,sans-serif;cursor:pointer}
+#nav button[aria-current="page"]{color:var(--hi);background:#1f3127}
+#nav button:focus-visible{outline:2px solid var(--hi)}
+#nav svg{width:24px;height:24px}
+</style>
+<div class="wrap" id="v-notes" hidden>
+<div id="nlist" style="display:flex;flex-direction:column;gap:18px">
+<div class="top"><h1>Notes</h1><button class="btn main" id="nnew"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle note</button></div>
+<ul id="nl"></ul>
+<p class="empty" id="nempty" hidden>Aucune note pour l'instant. Note ici les PNJ rencontrés, les indices, les quêtes en cours ou le résumé de la séance.</p>
+<p class="note" style="text-align:center">Les notes sont enregistrées sur cet appareil.</p>
+</div>
+<div id="ne" hidden>
+<div class="nbar"><button class="btn" id="nback"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Notes</button><span class="when" id="nwhen"></span><button class="btn warn" id="ndel">Supprimer</button></div>
+<input id="ntitle" type="text" placeholder="Titre" aria-label="Titre de la note">
+<textarea id="nbody" placeholder="Écris ta note…" aria-label="Texte de la note"></textarea>
+</div>
+</div>
+<nav id="nav" aria-label="Menu">
+<button data-v="fiche" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Fiche</button>
+<button data-v="notes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Notes</button>
+</nav>
+<style>
+#veil{z-index:20;position:fixed;inset:0;background:rgba(6,12,9,.55);opacity:0;pointer-events:none;transition:opacity .2s}
 @media(max-width:640px){#veil.open{opacity:1;pointer-events:auto}}
-#sheet{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1a2a21;border-left:1px solid var(--line);padding:calc(22px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) 24px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
+#sheet{z-index:30;position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1a2a21;border-left:1px solid var(--line);padding:calc(22px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) 24px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
 #sheet.open{transform:none}
 #sheet h3{margin:4px 0 4px;font-size:30px;line-height:1.1;font-weight:600}
 #sheet .kick{font-size:13px;font-weight:600;color:var(--moss)}
@@ -346,6 +394,44 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.i');if(!b
 document.getElementById('x').addEventListener('click',close);veil.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close();});
 }
+</script>
+<script>
+{
+const NK='malach-notes';let notes=[];try{notes=JSON.parse(localStorage.getItem(NK)||'[]')}catch(e){}
+const nsave=()=>{try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let cur=null,tm=null;
+function list(){
+const s=[...notes].sort((a,b)=>b.d-a.d);
+$('nl').innerHTML=s.map(n=>`<li><button data-n="${esc(n.id)}"><span class="t">${esc(n.t||'Sans titre')}</span><span class="x">${esc(n.b.slice(0,200))}</span><span class="d">${fmt(n.d)}</span></button></li>`).join('');
+$('nempty').hidden=s.length>0;
+}
+function edit(id){cur=notes.find(n=>n.id===id);if(!cur)return;
+$('ntitle').value=cur.t;$('nbody').value=cur.b;$('nwhen').textContent='Modifiée le '+fmt(cur.d);
+$('ndel').classList.remove('sure');$('ndel').textContent='Supprimer';
+$('nlist').hidden=true;$('ne').hidden=false;window.scrollTo(0,0);}
+function back(){flush();if(cur&&!cur.t.trim()&&!cur.b.trim()){notes=notes.filter(n=>n!==cur);nsave();}cur=null;$('ne').hidden=true;$('nlist').hidden=false;list();}
+function flush(){if(!cur)return;clearTimeout(tm);const t=$('ntitle').value,b=$('nbody').value;if(t!==cur.t||b!==cur.b){cur.t=t;cur.b=b;cur.d=Date.now();$('nwhen').textContent='Modifiée le '+fmt(cur.d);nsave();}}
+$('nnew').addEventListener('click',()=>{const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:'',b:'',d:Date.now()};notes.push(n);nsave();edit(n.id);$('ntitle').focus();});
+$('nl').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)edit(b.dataset.n);});
+$('nback').addEventListener('click',back);
+['ntitle','nbody'].forEach(i=>$(i).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(flush,400);}));
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
+$('ndel').addEventListener('click',()=>{const d=$('ndel');if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='Confirmer la suppression';return;}
+notes=notes.filter(n=>n!==cur);nsave();cur=null;$('ne').hidden=true;$('nlist').hidden=false;list();});
+function show(v){if(v!=='notes')v='fiche';if(v==='fiche')flush();
+$('v-fiche').hidden=v!=='fiche';$('v-notes').hidden=v!=='notes';
+document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+if(document.getElementById('sheet').classList.contains('open'))document.getElementById('x').click();
+if(v==='notes'&&!cur)list();
+window.scrollTo(0,0);}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const h=b.dataset.v==='notes'?'#notes':'#fiche';if(location.hash!==h)location.hash=h;else show(b.dataset.v);});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));list();
+}
+
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
