@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malach</title>
+<meta name="description" content="Fiche de personnage interactive de Malach, druide aasimar du Cercle de la Lune.">
+<meta name="theme-color" content="#15231b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Malach">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#15231b;--card:#1f3127;--deep:#2c4636;--line:#3d5a47;--ink:#ece6d3;--soft:#cfd4c0;--mute:#b9c4a6;--moss:#a7c47f;--hi:#c4dd9c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:'Fraunces',Georgia,serif}
+button.i{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:12px;cursor:pointer;text-align:inherit;position:relative;transition:border-color .15s,background .15s}
+button.i:hover{border-color:var(--moss);background:#25392d}
+button.i:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+button.i.on{border-color:var(--hi);background:#2a4232}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1140px;margin:0 auto;padding:calc(32px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:20px 24px}
+header .id{flex:1 1 320px;display:flex;align-items:center;gap:18px}
+header h1{margin:0;font-size:clamp(44px,7vw,72px);line-height:1;font-weight:600}
+header p{margin:6px 0 0;color:var(--mute)}
+.xp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;flex:0 1 240px;width:100%}
+.lbl{font-size:13px;font-weight:600;color:var(--moss);letter-spacing:.04em}
+.bar{height:8px;border-radius:4px;background:var(--deep);margin:6px 0 4px}.bar b{display:block;height:8px;border-radius:4px;background:var(--moss)}
+.hint{display:flex;align-items:center;gap:10px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 16px;color:var(--soft);font-size:15px;margin:0}
+</style>
+<div class="wrap">
+<header>
+<div class="id">
+<svg aria-hidden="true" width="84" height="84" viewBox="0 0 96 96" fill="none" stroke="#a7c47f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="48" cy="48" r="44" stroke="#3d5a47"/><path d="M62 22a26 26 0 1 0 12 34A20 20 0 0 1 62 22z" fill="#2c4636"/><path d="M40 70c0-14 6-24 18-30"/><path d="M46 58c-6 0-10-4-11-9 6-1 10 2 11 9z" fill="#a7c47f"/><path d="M51 49c1-6 6-9 11-9-1 6-5 9-11 9z" fill="#a7c47f"/></svg>
+<div><h1>Malach</h1><p>Aasimar · Druide du Cercle de la Lune · Niveau 4 · Guide</p></div>
+</div>
+<button class="i xp" data-i="xp"><div class="lbl">Expérience</div><div class="num" style="font-size:30px;font-weight:600">5 300 XP</div><div class="bar"><b style="width:82%"></b></div><div style="font-size:13px;color:var(--mute)">niveau 5 à 6 500</div></button>
+</header>
+<p class="hint"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a7c47f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Touche n'importe quel élément de la fiche pour voir comment il fonctionne et quels dés lancer.</p>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.stats button{background:var(--card);border:1px solid var(--line);border-radius:50% 50% 18px 18px;padding:16px 0 12px;text-align:center}
+.stats .s{font-size:13px;font-weight:600;color:var(--moss);letter-spacing:.08em}
+.stats .v{font-size:38px;font-weight:600;line-height:1.15}
+.stats .m{font-size:17px;color:var(--soft)}
+.stats .sag{background:var(--moss);border-color:var(--moss);color:#15231b}.stats .sag .s,.stats .sag .m{color:#15231b;font-weight:700}
+.stats .sag:hover{background:var(--hi)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:7px 14px;font-size:15px;min-height:40px}
+.chips b{color:var(--hi)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<div class="stats">
+<button class="i" data-i="for"><div class="s">FOR</div><div class="v num">10</div><div class="m">+0</div></button>
+<button class="i" data-i="dex"><div class="s">DEX</div><div class="v num">13</div><div class="m">+1</div></button>
+<button class="i" data-i="con"><div class="s">CON</div><div class="v num">16</div><div class="m">+3</div></button>
+<button class="i" data-i="int"><div class="s">INT</div><div class="v num">12</div><div class="m">+1</div></button>
+<button class="i sag" data-i="sag"><div class="s">SAG</div><div class="v num">18</div><div class="m">+4</div></button>
+<button class="i" data-i="cha"><div class="s">CHA</div><div class="v num">8</div><div class="m">−1</div></button>
+</div>
+<div class="chips">
+<button class="i" data-i="maitrise">Maîtrise <b>+2</b></button>
+<button class="i" data-i="init">Initiative <b>+1</b></button>
+<button class="i" data-i="vitesse">Vitesse <b>9 m</b></button>
+<button class="i" data-i="taille">Taille <b>Moyenne</b></button>
+<button class="i" data-i="passive">Perception passive <b>16</b></button>
+</div>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px}
+section{background:var(--card);border-radius:18px;padding:18px 20px}
+section h2{margin:0 0 10px;font-size:23px;font-weight:600;color:var(--hi)}
+section h2 button.i{padding:2px 8px;margin-left:-8px}
+.sub{font-size:14px;color:var(--mute);margin:10px 0 4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{background:var(--deep);border-radius:10px;padding:6px 10px;font-size:14.5px;min-height:36px}
+.tags button.pro{background:#3a5a44;font-weight:600}
+.boxes{display:flex;gap:10px;margin-bottom:10px}
+.boxes button{flex:1;background:var(--deep);border-radius:12px;padding:8px 4px;text-align:center}
+.boxes .k{font-size:12.5px;font-weight:600;color:var(--hi);letter-spacing:.04em}
+.boxes .n{font-size:28px;font-weight:600}
+.row{display:block;width:100%;padding:6px 8px;margin:0 -8px;font-size:15px;color:var(--soft);width:calc(100% + 16px)}
+.row b{color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{text-align:left;padding:0;border-bottom:1px solid #34503f}
+thead th{background:var(--deep);color:var(--hi);font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:8px 10px}
+thead th:first-child{border-radius:10px 0 0 0}thead th:last-child{border-radius:0 10px 0 0}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+tbody td{padding:9px 10px;color:var(--soft)}
+tbody th button.i{width:100%;padding:9px 10px;font-weight:600;border-radius:8px}
+tbody tr:has(button.i:hover) td{background:#25392d}
+@media(max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="cols">
+<div class="col">
+<section>
+<h2>Jets &amp; compétences</h2>
+<div class="sub">Jets de sauvegarde</div>
+<div class="tags">
+<button class="i" data-i="js">For +0</button><button class="i" data-i="js">Dex +1</button><button class="i" data-i="js">Con +3</button><button class="i pro" data-i="js">Int +3</button><button class="i pro" data-i="js">Sag +6</button><button class="i" data-i="js">Cha −1</button>
+</div>
+<div class="sub">Compétences maîtrisées</div>
+<div class="tags">
+<button class="i pro" data-i="arcanes">Arcanes +3</button><button class="i pro" data-i="discretion">Discrétion +3</button><button class="i pro" data-i="perception">Perception +6</button><button class="i pro" data-i="survie">Survie +6</button>
+</div>
+<div class="sub">Autres compétences</div>
+<button class="i row" data-i="comp">Dressage +4 · Intuition +4 · Médecine +4 · Nature +1 · Histoire +1 · Investigation +1 · Religion +1 · Acrobaties +1 · Escamotage +1 · Athlétisme +0 · Tromperie, Intimidation, Représentation, Persuasion −1</button>
+</section>
+
+<section>
+<h2>Combat</h2>
+<div class="boxes">
+<button class="i" data-i="pv"><div class="k">PV MAX</div><div class="n num">35</div></button>
+<button class="i" data-i="dv"><div class="k">DÉS DE VIE</div><div class="n num">4d8</div></button>
+<button class="i" data-i="inspi"><div class="k">INSPIRATION</div><div class="n num">✓</div></button>
+</div>
+<button class="i row" data-i="ca"><b>CA :</b> selon ton armure, +2 avec le bouclier</button>
+<table style="margin-top:8px">
+<thead><tr><th scope="col" style="width:34%">Arme</th><th scope="col" style="width:26%">Attaque</th><th scope="col" style="width:40%">Dégâts</th></tr></thead>
+<tbody>
+<tr><th scope="row"><button class="i" data-i="arccourt">Arc court</button></th><td>+3</td><td>1d6+1 perforant</td></tr>
+<tr><th scope="row"><button class="i" data-i="arclong">Arc long</button></th><td>+3</td><td>1d8+1 perforant</td></tr>
+<tr><th scope="row"><button class="i" data-i="cimeterre">Cimeterre</button></th><td>+3 (finesse)</td><td>1d6+1 tranchant</td></tr>
+</tbody>
+</table>
+<button class="i row" data-i="formations" style="margin-top:8px"><b>Formations :</b> armures légères et intermédiaires, boucliers · armes courantes et de guerre (Gardien)</button>
+<button class="i row" data-i="cape"><b>Cape feuille d'ombres :</b> avantage en Discrétion dans la nature, ignore le terrain encombré</button>
+</section>
+
+<section>
+<h2>Magie</h2>
+<div class="boxes">
+<button class="i" data-i="dd"><div class="k">DD DES SORTS</div><div class="n num">14</div></button>
+<button class="i" data-i="att"><div class="k">ATTAQUE DE SORT</div><div class="n num">+6</div></button>
+<button class="i" data-i="slots"><div class="k">EMPLACEMENTS</div><div class="n num" style="font-size:22px;padding:3px 0">4 · 3</div></button>
+</div>
+<div class="sub">Sorts de cercle, toujours préparés</div>
+<div class="tags">
+<button class="i pro" data-i="soins">Soins</button><button class="i pro" data-i="rayon">Rayon de lune</button><button class="i pro" data-i="feu">Feu stellaire</button>
+</div>
+<div class="sub">Autres capacités</div>
+<button class="i row" data-i="initie"><b>Initié à la magie :</b> 2 sorts mineurs + 1 sort de niveau 1, à choisir</button>
+<button class="i row" data-i="compagnon"><b>Compagnon sauvage :</b> 1 Forme sauvage pour lancer Appel de familier</button>
+</section>
+</div>
+
+<div class="col">
+<section>
+<h2><button class="i" data-i="forme">Forme sauvage</button></h2>
+<button class="i row" data-i="forme">Action bonus · 2 utilisations (repos court : 1, repos long : toutes) · durée 2 h · FP max 1 · pas de vol avant le niveau 8</button>
+<div class="boxes" style="margin-top:8px">
+<button class="i" data-i="pvtemp"><div class="k">PV TEMPORAIRES</div><div class="n num">12</div></button>
+<button class="i" data-i="caforme"><div class="k">CA (13 + SAG)</div><div class="n num">17</div></button>
+</div>
+<table>
+<thead><tr><th scope="col" style="width:44%">Forme</th><th scope="col" style="width:56%">Rôle</th></tr></thead>
+<tbody>
+<tr><th scope="row"><button class="i" data-i="loup">Loup sanguinaire</button></th><td>Tactique de meute, mise à terre</td></tr>
+<tr><th scope="row"><button class="i" data-i="ours">Ours brun</button></th><td>Dégâts</td></tr>
+<tr><th scope="row"><button class="i" data-i="araignee">Araignée géante</button></th><td>Escalade, toiles</td></tr>
+<tr><th scope="row"><button class="i" data-i="croco">Crocodile</button></th><td>Nage, agrippe</td></tr>
+<tr><th scope="row"><button class="i" data-i="chat">Chat</button></th><td>Infiltration</td></tr>
+<tr><th scope="row"><button class="i" data-i="cheval">Cheval de selle</button></th><td>Monture, voyage</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Traits d'Aasimar</h2>
+<button class="i row" data-i="resist"><b>Résistance céleste :</b> nécrotique et radiant</button>
+<button class="i row" data-i="vision"><b>Vision dans le noir :</b> 18 m</button>
+<button class="i row" data-i="mains"><b>Mains guérisseuses :</b> 2d4 PV, 1 fois par repos long</button>
+<button class="i row" data-i="lumiere"><b>Porteur de lumière :</b> Lumière</button>
+<button class="i row" data-i="revel"><b>Révélation céleste</b> (action bonus · 1 min · 1/repos long) : +2 dégâts une fois par tour, au choix :</button>
+<div class="tags" style="margin-top:6px">
+<button class="i" data-i="ailes">Ailes célestes</button><button class="i" data-i="rayonnement">Rayonnement intérieur</button><button class="i" data-i="voile">Voile nécrotique</button>
+</div>
+</section>
+
+<section>
+<h2>Dons</h2>
+<button class="i row" data-i="initie"><b>Initié à la magie (druide)</b>, don d'origine</button>
+<button class="i row" data-i="amelio"><b>Amélioration de caractéristique :</b> +1 Sag, +1 Con (niveau 4)</button>
+</section>
+</div>
+</div>
+<p style="margin:0;font-size:13px;color:#a9b495;text-align:center">PV calculés avec la valeur fixe. Si ta table tire les PV aux dés, garde ton total et ajoute +4 pour la nouvelle Con. Règles D&amp;D 2024.</p>
+</div>
+
+<style>
+#veil{position:fixed;inset:0;background:rgba(6,12,9,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+@media(max-width:640px){#veil.open{opacity:1;pointer-events:auto}}
+#sheet{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1a2a21;border-left:1px solid var(--line);padding:calc(22px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) 24px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
+#sheet.open{transform:none}
+#sheet h3{margin:4px 0 4px;font-size:30px;line-height:1.1;font-weight:600}
+#sheet .kick{font-size:13px;font-weight:600;color:var(--moss)}
+#sheet p,#sheet li{color:var(--soft);font-size:15.5px}
+#sheet ul{padding-left:20px;margin:8px 0}
+#sheet b{color:var(--ink)}
+#sheet .roll{background:var(--deep);border-radius:14px;padding:12px 14px;margin:14px 0}
+#sheet .roll .lbl{margin-bottom:4px}
+#sheet .roll p{margin:2px 0;color:var(--ink)}
+#sheet .tipb{border-left:3px solid var(--moss);padding:4px 0 4px 12px;margin:14px 0}
+#x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+#x:focus-visible{outline:2px solid var(--hi)}
+@media(max-width:640px){#sheet{top:auto;left:0;width:100%;max-height:78vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(100%)}}
+</style>
+<div id="veil"></div>
+<aside id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" aria-hidden="true">
+<button id="x" aria-label="Fermer">×</button>
+<div class="kick" id="sk"></div>
+<h3 id="st"></h3>
+<div id="sb"></div>
+</aside>
+
+<script>
+{
+const R=(l,...a)=>`<div class="roll"><div class="lbl">${l}</div>${a.map(x=>`<p>${x}</p>`).join('')}</div>`;
+const T=t=>`<div class="tipb"><p>${t}</p></div>`;
+const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const I={
+xp:['Progression','Expérience',`<p>Tu as <b>5 300 XP</b>. Le niveau 5 s'atteint à <b>6 500 XP</b> : il te manque <b>1 200 XP</b>.</p>`+R('Au niveau 5','Maîtrise +3 (au lieu de +2)','Sorts de niveau 3','Feu stellaire passe à 2d8','Formes sauvages : FP max 1 (Lune : niveau ÷ 3)')],
+for:['Caractéristique','Force 10 (+0)',`<p>La puissance physique : soulever, pousser, grimper, nager en force.</p>`+R('À lancer','Test de Force : 1d20 + 0','Athlétisme : 1d20 + 0')+T(`En Forme sauvage, tu prends la Force de l'animal : 17 (+3) en loup ou en ours.`)],
+dex:['Caractéristique','Dextérité 13 (+1)',`<p>Agilité, réflexes et précision. Elle sert à tes attaques d'arc et de cimeterre, à l'initiative et à la discrétion.</p>`+R('À lancer','Initiative : 1d20 + 1','Attaque à l\'arc ou au cimeterre : 1d20 + 3 (Dex + maîtrise)','Discrétion : 1d20 + 3')],
+con:['Caractéristique','Constitution 16 (+3)',`<p>Endurance et santé. Elle augmente tes PV et t'aide à garder ta <b>concentration</b>.</p>`+R('Concentration','Quand tu prends des dégâts pendant un sort de concentration (Rayon de lune) : JS de Con 1d20 + 3','DD = 10, ou la moitié des dégâts si c\'est plus')+T('Ton passage à 16 au niveau 4 t\'a donné +1 PV par niveau, soit +4 PV.')],
+int:['Caractéristique','Intelligence 12 (+1)',`<p>Mémoire, savoir et raisonnement. Tu la gardes en Forme sauvage.</p>`+R('À lancer','Arcanes : 1d20 + 3 (maîtrisé)','Nature, Histoire, Investigation, Religion : 1d20 + 1','JS d\'Int : 1d20 + 3 (maîtrisé)')],
+sag:['Caractéristique principale','Sagesse 18 (+4)',`<p>C'est ta caractéristique de druide, d'où sa mise en avant :</p>`+L(['<b>DD de tes sorts</b> : 8 + 2 + 4 = 14','<b>Attaque de sort</b> : 2 + 4 = +6','<b>CA en Forme sauvage</b> : 13 + 4 = 17','<b>Perception +6, Survie +6</b>, perception passive 16','<b>JS de Sag +6</b>, ton meilleur jet de sauvegarde'])],
+cha:['Caractéristique','Charisme 8 (−1)',`<p>Présence et force de persuasion. C'est ton point faible.</p>`+R('À lancer','Tromperie, Intimidation, Représentation, Persuasion : 1d20 − 1')+T('Le DD de ton Voile nécrotique en dépend : 8 + 2 − 1 = 9.')],
+maitrise:['Règle de base','Bonus de maîtrise +2',`<p>Tu l'ajoutes à tout ce que tu sais faire : armes et armures formées, sorts, compétences et jets de sauvegarde maîtrisés.</p>`+T('Il passe à +3 au niveau 5 : toutes tes attaques, ton DD de sort et tes compétences maîtrisées montent de 1.')],
+init:['Combat','Initiative +1',`<p>Au début d'un combat, chacun lance son initiative. Le plus haut agit en premier.</p>`+R('À lancer','1d20 + 1 (ton mod. de Dex)')],
+vitesse:['Déplacement','Vitesse 9 m',`<p>La distance que tu parcours à ton tour, soit <b>6 cases</b> de 1,5 m. Tu peux la découper avant et après ton action.</p>`+L(['Terrain difficile : chaque mètre compte double','Se relever après une chute : la moitié de ta vitesse','Action Foncer : vitesse doublée ce tour'])],
+taille:['Gabarit','Taille Moyenne',`<p>Tu occupes une case de 1,5 m. Certaines attaques ne marchent que sur des cibles d'une taille précise (la morsure du loup met à terre les créatures Grandes ou plus petites).</p>`],
+passive:['Sens','Perception passive 16',`<p>Le MJ la compare au DD sans que tu lances de dé, quand tu ne cherches pas activement : piège, embuscade, créature cachée.</p>`+R('Calcul','10 + Perception (+6) = 16')],
+js:['Défense','Jets de sauvegarde',`<p>Tu les lances pour résister à un effet (sort, poison, piège). Tu dois égaler ou dépasser le DD annoncé par le MJ.</p>`+R('À lancer','1d20 + le bonus de la caractéristique demandée')+`<p>Les druides maîtrisent <b>Int (+3)</b> et <b>Sag (+6)</b>.</p>`],
+arcanes:['Compétence maîtrisée','Arcanes +3',`<p>Reconnaître un sort, un objet magique, un symbole ou une créature magique.</p>`+R('À lancer','1d20 + 3 (Int + maîtrise)')],
+discretion:['Compétence maîtrisée','Discrétion +3',`<p>Te cacher et te déplacer sans bruit.</p>`+R('À lancer','1d20 + 3 (Dex + maîtrise)','Dans la nature : 2d20 et garde le meilleur (Cape feuille d\'ombres)')],
+perception:['Compétence maîtrisée','Perception +6',`<p>Repérer ce qui est caché : bruit, mouvement, piège, ennemi embusqué.</p>`+R('À lancer','1d20 + 6 (Sag + maîtrise)')+T('Ta meilleure compétence, avec Survie.')],
+survie:['Compétence maîtrisée','Survie +6',`<p>Pister, s'orienter, trouver de l'eau ou un abri, prévoir le temps. Parfait pour un Guide.</p>`+R('À lancer','1d20 + 6 (Sag + maîtrise)')],
+comp:['Compétences','Autres compétences',`<p>Pour une compétence non maîtrisée, tu ajoutes seulement le modificateur de sa caractéristique.</p>`+L(['<b>Sag +4</b> : Dressage, Intuition, Médecine','<b>Int +1</b> : Nature, Histoire, Investigation, Religion','<b>Dex +1</b> : Acrobaties, Escamotage','<b>For +0</b> : Athlétisme','<b>Cha −1</b> : Tromperie, Intimidation, Représentation, Persuasion'])+R('À lancer','1d20 + le bonus indiqué')],
+pv:['Santé','35 points de vie',`<p>Quand tu tombes à 0 PV, tu es inconscient et tu fais des jets contre la mort.</p>`+R('Jet contre la mort','1d20 à chaque tour : 10+ = réussite, 9 ou moins = échec','3 réussites : stabilisé · 3 échecs : mort','20 naturel : tu reviens à 1 PV')+T('En Forme sauvage, tu gardes tes 35 PV et tu gagnes 12 PV temporaires par-dessus.')],
+dv:['Récupération','Dés de vie 4d8',`<p>Pendant un <b>repos court</b> (1 h), tu peux dépenser des dés de vie pour te soigner.</p>`+R('À lancer, par dé dépensé','1d8 + 3 (Con) PV récupérés')+`<p>Un repos long te rend tous tes PV et tes dés de vie dépensés.</p>`],
+inspi:['Bonus','Inspiration héroïque',`<p>Tu peux la dépenser pour <b>relancer un dé</b> juste après l'avoir lancé. Tu gardes le nouveau résultat.</p>`+T('Tu ne peux en avoir qu\'une à la fois : utilise-la avant d\'en regagner une.')],
+ca:['Défense','Classe d\'armure',`<p>Le résultat qu'un ennemi doit atteindre pour te toucher. Elle dépend de l'armure portée.</p>`+L(['Sans armure : 10 + 1 = 11','Armure de cuir : 11 + 1 = 12','Armure de peau : 12 + 1 = 13','Chemise de mailles : 13 + 1 = 14','Bouclier : +2 en plus'])+T('En Forme sauvage, ta CA est 17 (13 + Sag) si c\'est mieux que celle de l\'animal.')],
+arccourt:['Arme à distance','Arc court',`<p>Arme à deux mains, portée 24 m (jusqu'à 96 m avec désavantage).</p>`+R('À lancer','Attaque : 1d20 + 3','Dégâts : 1d6 + 1 perforant')+T('Désavantage si un ennemi est à côté de toi ou si la cible est au-delà de 24 m.')],
+arclong:['Arme à distance','Arc long',`<p>Arme lourde à deux mains, portée 45 m (jusqu'à 180 m avec désavantage). Plus de dégâts que l'arc court.</p>`+R('À lancer','Attaque : 1d20 + 3','Dégâts : 1d8 + 1 perforant')],
+cimeterre:['Arme de corps à corps','Cimeterre',`<p>Arme <b>finesse</b> (tu utilises ta Dex) et <b>légère</b>.</p>`+R('À lancer','Attaque : 1d20 + 3','Dégâts : 1d6 + 1 tranchant')+T('Légère : avec une autre arme légère dans l\'autre main, tu peux faire une attaque de plus avec elle, sans ajouter ton mod. aux dégâts.')],
+formations:['Ordre primordial','Formations (Gardien)',`<p>Tu as choisi l'ordre <b>Gardien</b> au niveau 1 : il t'apprend les armes de guerre et les armures intermédiaires, en plus des armures légères, boucliers et armes courantes du druide.</p>`],
+cape:['Équipement','Cape feuille d\'ombres',`<p>Dans un milieu naturel :</p>`+L(['<b>Avantage en Discrétion</b> : 2d20, garde le meilleur','<b>Terrain encombré ignoré</b> : broussailles et sous-bois ne te ralentissent pas'])],
+dd:['Magie','DD des sorts 14',`<p>Quand un de tes sorts impose un jet de sauvegarde, la cible doit faire <b>14 ou plus</b> pour résister.</p>`+R('Calcul','8 + maîtrise (2) + Sag (4) = 14')+T('C\'est le MJ qui lance pour l\'ennemi. Exemple : Rayon de lune, JS de Con DD 14.')],
+att:['Magie','Attaque de sort +6',`<p>Pour les sorts qui demandent un jet d'attaque, comme Feu stellaire. Tu touches si tu égales ou dépasses la CA de la cible.</p>`+R('À lancer','1d20 + 6')],
+slots:['Magie','Emplacements de sorts',`<p>Lancer un sort de niveau 1 ou plus consomme un emplacement. Les sorts mineurs n'en coûtent pas.</p>`+R('Au niveau 4','Niveau 1 : 4 emplacements','Niveau 2 : 3 emplacements')+`<p>Tu les récupères tous après un <b>repos long</b>.</p>`+T('Un sort lancé avec un emplacement plus haut est souvent plus fort (Soins, Rayon de lune).')],
+soins:['Sort de niveau 1 · toujours préparé','Soins',L(['Incantation : action','Portée : contact','Composantes : V, S'])+R('À lancer','La cible récupère 2d8 + 4 PV','Emplacement niv. 2 : 4d8 + 4')+T('Pratique avec ton familier : il peut délivrer le contact à ta place jusqu\'à 30 m (Appel de familier).')],
+rayon:['Sort de niveau 2 · toujours préparé','Rayon de lune',L(['Incantation : action · portée 36 m','Concentration, jusqu\'à 1 minute','Cylindre de 1,5 m de rayon et 12 m de haut'])+R('Comment ça marche','Le MJ fait un JS de Con pour l\'ennemi, DD 14','Toi, tu lances 2d10 radiants : total s\'il rate, moitié s\'il réussit')+`<p>Le jet se refait quand le rayon apparaît, quand il bouge sur la cible, quand elle y entre ou y finit son tour (une fois par tour max).</p><p><b>Déplacer le rayon</b> : action Magie, jusqu'à 18 m.</p><p><b>Métamorphes</b> : s'ils ratent le JS, ils reprennent leur vraie forme.</p>`+T('N\'entre pas dans ton propre rayon en Forme sauvage : si tu rates le JS, tu redeviens Malach.')],
+feu:['Sort mineur · toujours préparé','Feu stellaire',`<p>Tu lances un éclat de lumière sur une créature ou un objet. Gratuit, à volonté.</p>`+L(['Incantation : action · portée 18 m','Composantes : V, S'])+R('À lancer','Attaque : 1d20 + 6','Dégâts : 1d8 radiants (2d8 au niveau 5)')+`<p>Si tu touches, jusqu'à la fin de ton prochain tour la cible émet une lumière faible sur 3 m et <b>ne peut pas être invisible</b>.</p>`],
+initie:['Don d\'origine','Initié à la magie (druide)',`<p>Tu as appris des sorts de druide en plus, avec la Sagesse comme caractéristique.</p>`+L(['<b>2 sorts mineurs</b> au choix, à volonté','<b>1 sort de niveau 1</b> au choix : lançable 1 fois par repos long sans emplacement, et ensuite avec tes emplacements'])+T('Pense à les choisir avec ton MJ : Gourdin magique, Druidisme, Mot de guérison, Enchevêtrement…')],
+compagnon:['Capacité de druide','Compagnon sauvage',`<p>Action Magie : dépense <b>1 Forme sauvage</b> (ou un emplacement de sort) pour lancer <b>Appel de familier</b>, sans composantes matérielles.</p>`+L(['Esprit fée à forme animale de FP 0 : chouette, chat, araignée, corbeau…','Il disparaît à ton prochain repos long','Télépathie jusqu\'à 30 m','Action bonus : voir et entendre par ses sens jusqu\'à ton prochain tour','Il peut délivrer tes sorts de contact (Soins) avec sa réaction','Il n\'attaque pas, mais peut faire d\'autres actions (Aide…)'])],
+forme:['Capacité de druide','Forme sauvage',L(['<b>Action bonus</b> pour te transformer, action bonus pour revenir','<b>2 utilisations</b> : un repos court en rend 1, un repos long les rend toutes','Durée : <b>2 heures</b>','FP max : 1 · pas de forme volante avant le niveau 8'])+R('Ce que tu gardes','Tes PV et dés de vie, ton Int, ta Sag, ton Cha','Tes compétences et JS maîtrisés (tu prends le meilleur bonus)','Tes sorts de cercle : tu peux les lancer en animal')+R('Ce que tu prends de l\'animal','Taille, vitesses, For, Dex, Con, sens, attaques et traits')],
+pvtemp:['Forme sauvage','12 PV temporaires',`<p>Tu les gagnes à chaque transformation (3 × ton niveau). Les dégâts les retirent en premier, puis entament tes vrais PV.</p>`+T('Ils ne se cumulent pas : une nouvelle transformation remplace l\'ancienne réserve.')],
+caforme:['Forme sauvage','CA 17',`<p>Cercle de la Lune : ta CA en animal vaut <b>13 + Sag = 17</b>, sauf si celle de l'animal est meilleure. C'est plus que n'importe laquelle de tes formes actuelles.</p>`],
+loup:['Forme sauvage · FP 1 · Grande','Loup sanguinaire',L(['Vitesse 15 m · vision dans le noir 18 m','For 17 · Dex 15 · Con 15','Perception +6 (la tienne), Discrétion +4'])+R('Morsure','Attaque : 1d20 + 5','Dégâts : 1d10 + 3 perforant','Cible Grande ou plus petite : elle tombe à terre')+`<p><b>Tactique de meute</b> : avantage si un allié est à 1,5 m de la cible.</p>`+T('À terre, la cible donne l\'avantage à tes alliés au corps à corps et doit dépenser la moitié de sa vitesse pour se relever.')],
+ours:['Forme sauvage · FP 1 · Grande','Ours brun',L(['Vitesse 12 m, escalade 9 m · vision dans le noir 18 m','For 17 · Dex 12 · Con 15'])+R('Attaques multiples : les deux à chaque action','Morsure : 1d20 + 5 · 1d8 + 3 perforant','Griffe : 1d20 + 5 · 1d4 + 3 tranchant, cible Grande ou plus petite à terre')+T('Ta forme qui frappe le plus fort : deux attaques par tour.')],
+araignee:['Forme sauvage · FP 1 · Grande','Araignée géante',L(['Vitesse 9 m, escalade 9 m : murs et plafonds sans test','Vision dans le noir 18 m · Discrétion +7','Ressent tout ce qui touche sa toile'])+R('Morsure','Attaque : 1d20 + 5','Dégâts : 1d8 + 3 perforant + 2d6 poison')+R('Toile (recharge 5–6)','Une cible à 18 m : JS de Dex DD 13','Échec : entravée jusqu\'à ce que la toile soit détruite (CA 10, 5 PV)','Recharge : au début de ton tour, 1d6 ; sur 5 ou 6 la toile est de nouveau disponible')],
+croco:['Forme sauvage · FP 1/2 · Grande','Crocodile',L(['Vitesse 6 m, nage 9 m','Apnée : retient son souffle 1 heure','For 15 · Dex 10 · Con 13 · Discrétion +2'])+R('Morsure','Attaque : 1d20 + 4','Dégâts : 1d8 + 2 perforant','Cible Moyenne ou plus petite : agrippée (évasion DD 12) et entravée')+T('Idéal sous l\'eau : tu bloques une cible pendant que tes alliés frappent.')],
+chat:['Forme sauvage · FP 0 · Très petite','Chat',L(['Vitesse 12 m, escalade 12 m','Vision dans le noir 18 m · Discrétion +4','Sauteur : sauts calculés avec la Dex'])+R('Griffure','Attaque : 1d20 + 4','Dégâts : 1 tranchant')+T('Pas fait pour le combat : sers-t\'en pour espionner ou passer par une fenêtre. Tu gardes tes 35 PV.')],
+cheval:['Forme sauvage · FP 1/4 · Grande','Cheval de selle',L(['Vitesse 18 m : ta forme la plus rapide','For 16 · Dex 13 · Con 12','Peut porter un allié de taille Moyenne'])+R('Sabots','Attaque : 1d20 + 5','Dégâts : 1d8 + 3 contondant')+T('Pour fuir, rattraper quelqu\'un ou voyager vite. Avec la durée de 2 h, ça fait de longues chevauchées.')],
+resist:['Trait d\'Aasimar','Résistance céleste',`<p>Tu prends <b>la moitié des dégâts</b> nécrotiques et radiants (arrondi en dessous).</p>`+T('Ça marche aussi en Forme sauvage, et contre ton propre Rayon de lune.')],
+vision:['Trait d\'Aasimar','Vision dans le noir 18 m',`<p>Jusqu'à 18 m, tu vois dans la lumière faible comme en plein jour, et dans le noir comme en lumière faible. Dans le noir, tu ne distingues pas les couleurs.</p>`],
+mains:['Trait d\'Aasimar','Mains guérisseuses',`<p>Action Magie : tu touches une créature et elle récupère des PV. 1 fois par repos long.</p>`+R('À lancer','2d4 PV (autant de d4 que ton bonus de maîtrise)')+T('Passe à 3d4 au niveau 5.')],
+lumiere:['Trait d\'Aasimar','Porteur de lumière',`<p>Tu connais le sort mineur <b>Lumière</b> (Charisme) : un objet que tu touches émet une lumière vive sur 6 m et faible sur 6 m de plus, pendant 1 heure.</p>`],
+revel:['Trait d\'Aasimar','Révélation céleste',L(['<b>Action bonus</b> · dure <b>1 minute</b> · 1 fois par repos long','Tu choisis une des trois formes au moment de l\'activer'])+R('Dégâts en plus','+2 dégâts une fois par tour, sur une cible que tu touches avec une attaque ou un sort','Radiants (Ailes, Rayonnement) ou nécrotiques (Voile)')+T('Ça s\'ajoute à tes morsures en loup ou à Feu stellaire.')],
+ailes:['Révélation céleste','Ailes célestes',`<p>Deux ailes lumineuses ou spectrales : tu gagnes une <b>vitesse de vol de 9 m</b> pendant la minute.</p>`+T('Un moyen de voler en restant Malach, puisque ta Forme sauvage ne vole pas avant le niveau 8.')],
+rayonnement:['Révélation céleste','Rayonnement intérieur',`<p>Tu émets une lumière vive sur 3 m et faible sur 3 m de plus.</p>`+R('À la fin de chacun de tes tours','Chaque créature à 3 m de toi prend 2 dégâts radiants','Attention : alliés compris')],
+voile:['Révélation céleste','Voile nécrotique',`<p>Tes yeux deviennent des puits de ténèbres.</p>`+R('À l\'activation','Chaque créature à 3 m (sauf tes alliés) : JS de Cha DD 9','Échec : effrayée jusqu\'à la fin de ton prochain tour')],
+amelio:['Don de niveau 4','Amélioration de caractéristique',`<p>Tu as gagné +1 en Sagesse (17 → 18) et +1 en Constitution (15 → 16).</p>`+L(['Sag 18 : mod. +4, donc DD 14 et attaque +6','Con 16 : mod. +3, donc +1 PV par niveau (+4 PV)'])]
+};
+const sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
+let last=null;
+function open(id,btn){const d=I[id];if(!d)return;
+document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];
+document.querySelectorAll('button.i.on').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+if(!sheet.classList.contains('open'))last=btn;
+sheet.classList.add('open');veil.classList.add('open');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;document.getElementById('x').focus();}
+function close(){sheet.classList.remove('open');veil.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.querySelectorAll('button.i.on').forEach(b=>b.classList.remove('on'));if(last)last.focus();}
+document.addEventListener('click',e=>{const b=e.target.closest('button.i');if(!b)return;if(b.classList.contains('on')&&sheet.classList.contains('open'))close();else open(b.dataset.i,b);});
+document.getElementById('x').addEventListener('click',close);veil.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close();});
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

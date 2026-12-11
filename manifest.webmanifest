@@ -1,0 +1,17 @@
+{
+  "name": "Malach – fiche de personnage",
+  "short_name": "Malach",
+  "description": "Fiche interactive de Malach, druide aasimar du Cercle de la Lune.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15231b",
+  "theme_color": "#15231b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
