@@ -1,5 +1,5 @@
 // Change la version à chaque mise à jour de la fiche pour forcer le rafraîchissement.
-const CACHE = 'malach-v9';
+const CACHE = 'malach-v10';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'fonts/fonts.css',
   'fonts/fraunces-latin-400-normal.woff2', 'fonts/fraunces-latin-600-normal.woff2', 'fonts/fraunces-latin-700-normal.woff2',
