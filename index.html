@@ -421,17 +421,21 @@ let last=null;
 function addMove(key){const sb=document.getElementById('sb');const cur=window.malachCat?window.malachCat(key):'';const w=document.createElement('div');w.style.marginTop='18px';w.innerHTML='<div class="lbl" style="margin-bottom:6px">Ranger dans</div><div style="display:flex;gap:6px;flex-wrap:wrap"></div>';const row=w.lastChild;
 [['harm','Objet harmonisé'],['quete','Objet de quête'],['equip','Équipement']].forEach(([c,l])=>{const b=document.createElement('button');b.className='btn'+(c===cur?' main':'');b.textContent=l;b.setAttribute('aria-pressed',String(c===cur));if(c===cur)b.disabled=true;
 b.addEventListener('click',()=>{window.malachMove(key,c);const nb=document.querySelector(`#inv .zone [data-inv="${CSS.escape(key)}"]`);if(nb)open(nb.dataset.i,nb);});row.appendChild(b);});sb.appendChild(w);}
-function addEdit(id){const sb=document.getElementById('sb');const e=document.createElement('button');e.className='btn';e.style.margin='18px 8px 0 0';e.textContent='Modifier';
-e.addEventListener('click',()=>{const o=window.malachGet&&window.malachGet(id);if(!o)return;
-sb.innerHTML=`<form id="oedit" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><label for="en" style="font-size:13px;color:var(--mute)">Nom</label><input id="en" required style="font:600 18px 'Fraunces',Georgia,serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px"><label for="ed" style="font-size:13px;color:var(--mute)">Description</label><textarea id="ed" rows="6" style="font:16px/1.5 'Work Sans',system-ui,sans-serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn main" type="submit">Enregistrer</button><button class="btn" type="button" id="ecancel">Annuler</button></div></form>`;
-const en=document.getElementById('en'),ed=document.getElementById('ed');en.value=o.n;ed.value=o.note||'';en.focus();
-const reopen=()=>{const nb=document.querySelector(`#ol [data-obj="${CSS.escape(id)}"]`);if(nb)open('obj',nb);};
-document.getElementById('ecancel').addEventListener('click',reopen);
-document.getElementById('oedit').addEventListener('submit',ev=>{ev.preventDefault();const n=en.value.trim();if(!n)return;window.malachEdit(id,n,ed.value.trim());reopen();});});
-sb.appendChild(e);}
+const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toText=h=>{const t=document.createElement('div');t.innerHTML=h.replace(/<li>/g,'<li>• ').replace(/<\/(p|li|div)>/g,'</$1>\n');return t.textContent.replace(/\n{3,}/g,'\n\n').trim();};
+function reopen(key){const nb=document.querySelector(`#inv [data-inv="${CSS.escape(key)}"]`);if(nb)open(nb.dataset.i,nb);}
+function addEdit(key,d){const sb=document.getElementById('sb');const custom=key.startsWith('o:');const ov=!custom&&window.malachOv?window.malachOv(key):null;
+const e=document.createElement('button');e.className='btn';e.style.margin='18px 8px 0 0';e.textContent='Modifier';
+e.addEventListener('click',()=>{let n,note;if(custom){const o=window.malachGet(key.slice(2));if(!o)return;n=o.n;note=o.note||'';}else if(ov){n=ov.n;note=ov.note||'';}else{n=d[1];note=toText(d[2]);}
+sb.innerHTML=`<form id="oedit" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><label for="en" style="font-size:13px;color:var(--mute)">Nom</label><input id="en" required style="font:600 18px 'Fraunces',Georgia,serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px"><label for="ed" style="font-size:13px;color:var(--mute)">Description</label><textarea id="ed" rows="8" style="font:16px/1.5 'Work Sans',system-ui,sans-serif;color:var(--ink);background:#15231b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn main" type="submit">Enregistrer</button><button class="btn" type="button" id="ecancel">Annuler</button></div></form>`;
+const en=document.getElementById('en'),ed=document.getElementById('ed');en.value=n;ed.value=note;en.focus();
+document.getElementById('ecancel').addEventListener('click',()=>reopen(key));
+document.getElementById('oedit').addEventListener('submit',ev=>{ev.preventDefault();const nn=en.value.trim();if(!nn)return;if(custom)window.malachEdit(key.slice(2),nn,ed.value.trim());else window.malachSetOv(key,{n:nn,note:ed.value.trim()});reopen(key);});});
+sb.appendChild(e);
+if(ov){const r=document.createElement('button');r.className='btn';r.style.margin='18px 8px 0 0';r.textContent="Texte d'origine";r.addEventListener('click',()=>{window.malachSetOv(key,null);reopen(key);});sb.appendChild(r);}}
 function addRemove(key){const r=document.createElement('button');r.className='btn warn';r.style.marginTop='18px';r.textContent="Retirer de l'inventaire";r.addEventListener('click',()=>{if(!r.classList.contains('sure')){r.classList.add('sure');r.textContent='Confirmer le retrait';return;}if(window.malachRemove)window.malachRemove(key);close();});document.getElementById('sb').appendChild(r);}
-function open(id,btn){const d=I[id]||(btn.dataset.obj&&window.malachObj?window.malachObj(btn.dataset.obj):null);if(!d)return;
-document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];if(btn.dataset.obj)addEdit(btn.dataset.obj);if(btn.dataset.inv)addRemove(btn.dataset.inv);
+function open(id,btn){let d=I[id]||(btn.dataset.obj&&window.malachObj?window.malachObj(btn.dataset.obj):null);if(!d)return;if(btn.dataset.inv&&!btn.dataset.obj&&btn.closest('#inv')&&window.malachOv){const o=window.malachOv(btn.dataset.inv);if(o)d=[d[0],o.n,o.note?'<p>'+escH(o.note).replace(/\n/g,'<br>')+'</p>':'<p>Pas de description.</p>'];}
+document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];if(btn.dataset.inv&&btn.closest('#inv'))addEdit(btn.dataset.inv,d);if(btn.dataset.inv)addRemove(btn.dataset.inv);
 document.querySelectorAll('button.i.on').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 if(!sheet.classList.contains('open'))last=btn;
 sheet.classList.add('open');veil.classList.add('open');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;document.getElementById('x').focus();}
@@ -450,9 +454,9 @@ pic.addEventListener('click',lopen);lb.addEventListener('click',lclose);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))lclose();});
 }
 {
-const OK='malach-objets',RK='malach-retires',CK='malach-rubriques';let objs=[],ret=[],cats={};
+const OK='malach-objets',RK='malach-retires',CK='malach-rubriques',FK='malach-fiches';let objs=[],ret=[],cats={},ov={};try{ov=JSON.parse(localStorage.getItem(FK)||'{}')}catch(e){}
 try{objs=JSON.parse(localStorage.getItem(OK)||'[]')}catch(e){}try{ret=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}try{cats=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
-const osave=()=>{try{localStorage.setItem(OK,JSON.stringify(objs));localStorage.setItem(RK,JSON.stringify(ret));localStorage.setItem(CK,JSON.stringify(cats))}catch(e){}};
+const osave=()=>{try{localStorage.setItem(OK,JSON.stringify(objs));localStorage.setItem(RK,JSON.stringify(ret));localStorage.setItem(CK,JSON.stringify(cats));localStorage.setItem(FK,JSON.stringify(ov))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const zone=c=>document.querySelector(`#inv .zone[data-cat="${c}"]`)||document.querySelector('#inv .zone[data-cat="equip"]');
@@ -462,6 +466,7 @@ const catOf=k=>cats[k]||(k.startsWith('o:')?'equip':home[k]||'equip');
 function draw(){
 for(const k of ret)document.querySelectorAll(`#inv [data-inv="${k}"]`).forEach(el=>{const row=el.closest('.ctr');if(row)row.hidden=true;else el.remove();});
 builtins.forEach(b=>{if(b.isConnected)zone(catOf(b.dataset.inv)).appendChild(b);});
+document.querySelectorAll('#inv [data-inv]:not([data-obj])').forEach(b=>{if(!b.dataset.orig)b.dataset.orig=b.textContent;const o=ov[b.dataset.inv];b.textContent=o?o.n:b.dataset.orig;});
 document.querySelectorAll('#inv .zone [data-obj]').forEach(b=>b.remove());
 objs.forEach(o=>{const t=document.createElement('template');t.innerHTML=`<button class="i" data-i="obj" data-obj="${esc(o.id)}" data-inv="o:${esc(o.id)}">${esc(o.n)}</button>`;zone(catOf('o:'+o.id)).appendChild(t.content.firstChild);});
 const cons=[...document.querySelectorAll('#inv .ctr [data-inv]')];const grp=cons[0]&&cons[0].closest('.grp');
@@ -471,6 +476,8 @@ window.malachObj=id=>{const o=objs.find(x=>x.id===id);return o?['Objet ajouté',
 window.malachGet=id=>objs.find(x=>x.id===id)||null;
 window.malachEdit=(id,n,note)=>{const o=objs.find(x=>x.id===id);if(!o)return;o.n=n;o.note=note;osave();draw();};
 window.malachCat=catOf;
+window.malachOv=k=>ov[k]||null;
+window.malachSetOv=(k,v)=>{if(v)ov[k]=v;else delete ov[k];osave();draw();};
 window.malachMove=(k,c)=>{cats[k]=c;osave();draw();};
 window.malachRemove=key=>{if(key.startsWith('o:')){objs=objs.filter(o=>o.id!==key.slice(2));}else if(!ret.includes(key))ret.push(key);delete cats[key];osave();draw();};
 const form=$('of');
