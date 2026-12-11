@@ -431,7 +431,7 @@ document.getElementById('oedit').addEventListener('submit',ev=>{ev.preventDefaul
 sb.appendChild(e);}
 function addRemove(key){const r=document.createElement('button');r.className='btn warn';r.style.marginTop='18px';r.textContent="Retirer de l'inventaire";r.addEventListener('click',()=>{if(!r.classList.contains('sure')){r.classList.add('sure');r.textContent='Confirmer le retrait';return;}if(window.malachRemove)window.malachRemove(key);close();});document.getElementById('sb').appendChild(r);}
 function open(id,btn){const d=I[id]||(btn.dataset.obj&&window.malachObj?window.malachObj(btn.dataset.obj):null);if(!d)return;
-document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];if(btn.dataset.inv&&btn.closest('.zone'))addMove(btn.dataset.inv);if(btn.dataset.obj)addEdit(btn.dataset.obj);if(btn.dataset.inv)addRemove(btn.dataset.inv);
+document.getElementById('sk').textContent=d[0];document.getElementById('st').textContent=d[1];document.getElementById('sb').innerHTML=d[2];if(btn.dataset.obj)addEdit(btn.dataset.obj);if(btn.dataset.inv)addRemove(btn.dataset.inv);
 document.querySelectorAll('button.i.on').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 if(!sheet.classList.contains('open'))last=btn;
 sheet.classList.add('open');veil.classList.add('open');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;document.getElementById('x').focus();}
