@@ -34,6 +34,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:20px 24px}
 header .id{flex:1 1 320px;display:flex;align-items:center;gap:18px}
 header h1{margin:0;font-size:clamp(44px,7vw,72px);line-height:1;font-weight:600}
 header p{margin:6px 0 0;color:var(--mute)}
+header .pic{flex:none;width:118px;height:118px;padding:0;border-radius:50%;border:3px solid var(--moss);overflow:hidden}header .pic:hover{border-color:var(--hi)}header .pic img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){header .pic{width:92px;height:92px}}
 .xp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;flex:0 1 240px;width:100%}
 .lbl{font-size:13px;font-weight:600;color:var(--moss);letter-spacing:.04em}
 .bar{height:8px;border-radius:4px;background:var(--deep);margin:6px 0 4px}.bar b{display:block;height:8px;border-radius:4px;background:var(--moss)}
@@ -42,12 +44,12 @@ header p{margin:6px 0 0;color:var(--mute)}
 <div class="wrap">
 <header>
 <div class="id">
-<svg aria-hidden="true" width="84" height="84" viewBox="0 0 96 96" fill="none" stroke="#a7c47f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="48" cy="48" r="44" stroke="#3d5a47"/><path d="M62 22a26 26 0 1 0 12 34A20 20 0 0 1 62 22z" fill="#2c4636"/><path d="M40 70c0-14 6-24 18-30"/><path d="M46 58c-6 0-10-4-11-9 6-1 10 2 11 9z" fill="#a7c47f"/><path d="M51 49c1-6 6-9 11-9-1 6-5 9-11 9z" fill="#a7c47f"/></svg>
+<button class="i pic" data-i="portrait" aria-label="Voir le portrait de Malach"><img src="img/portrait-tete.jpg" alt="" width="118" height="118"></button>
 <div><h1>Malach</h1><p>Aasimar · Druide du Cercle de la Lune · Niveau 4 · Guide</p></div>
 </div>
 <button class="i xp" data-i="xp"><div class="lbl">Expérience</div><div class="num" style="font-size:30px;font-weight:600">5 300 XP</div><div class="bar"><b style="width:82%"></b></div><div style="font-size:13px;color:var(--mute)">niveau 5 à 6 500</div></button>
 </header>
-<p class="hint"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a7c47f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Touche n'importe quel élément de la fiche pour voir comment il fonctionne et quels dés lancer.</p>
+<p class="hint"><svg aria-hidden="true" style="flex:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a7c47f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Touche n'importe quel élément de la fiche pour voir comment il fonctionne et quels dés lancer.</p>
 
 <style>
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -260,6 +262,7 @@ const R=(l,...a)=>`<div class="roll"><div class="lbl">${l}</div>${a.map(x=>`<p>$
 const T=t=>`<div class="tipb"><p>${t}</p></div>`;
 const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const I={
+portrait:['Portrait','Malach',`<img src="img/portrait.jpg" alt="Malach, druide aasimar aux yeux lumineux, encapuchonné dans une cape de feuilles, arc et baguette en main, un loup spectral derrière lui" style="width:100%;border-radius:16px;display:block;margin-top:12px">`],
 xp:['Progression','Expérience',`<p>Tu as <b>5 300 XP</b>. Le niveau 5 s'atteint à <b>6 500 XP</b> : il te manque <b>1 200 XP</b>.</p>`+R('Au niveau 5','Maîtrise +3 (au lieu de +2)','Sorts de niveau 3','Feu stellaire passe à 2d8','Formes sauvages : FP max 1 (Lune : niveau ÷ 3)')],
 for:['Caractéristique','Force 10 (+0)',`<p>La puissance physique : soulever, pousser, grimper, nager en force.</p>`+R('À lancer','Test de Force : 1d20 + 0','Athlétisme : 1d20 + 0')+T(`En Forme sauvage, tu prends la Force de l'animal : 17 (+3) en loup ou en ours.`)],
 dex:['Caractéristique','Dextérité 13 (+1)',`<p>Agilité, réflexes et précision. Elle sert à tes attaques d'arc et de cimeterre, à l'initiative et à la discrétion.</p>`+R('À lancer','Initiative : 1d20 + 1','Attaque à l\'arc ou au cimeterre : 1d20 + 3 (Dex + maîtrise)','Discrétion : 1d20 + 3')],

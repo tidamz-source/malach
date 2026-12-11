@@ -1,10 +1,10 @@
 // Change la version à chaque mise à jour de la fiche pour forcer le rafraîchissement.
-const CACHE = 'malach-v2';
+const CACHE = 'malach-v3';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'fonts/fonts.css',
   'fonts/fraunces-latin-400-normal.woff2', 'fonts/fraunces-latin-600-normal.woff2', 'fonts/fraunces-latin-700-normal.woff2',
   'fonts/work-sans-latin-400-normal.woff2', 'fonts/work-sans-latin-500-normal.woff2', 'fonts/work-sans-latin-600-normal.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'img/portrait-tete.jpg', 'img/portrait.jpg'
 ];
 
 self.addEventListener('install', e => {
