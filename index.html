@@ -155,6 +155,34 @@ tbody tr:has(button.i:hover) td{background:#25392d}
 <button class="i row" data-i="initie"><b>Initié à la magie :</b> 2 sorts mineurs + 1 sort de niveau 1, à choisir</button>
 <button class="i row" data-i="compagnon"><b>Compagnon sauvage :</b> 1 Forme sauvage pour lancer Appel de familier</button>
 </section>
+
+<style>
+.ctr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.ctr .nm{flex:1 1 140px;font-size:15px}
+.ctr .nm button.i{padding:6px 8px;margin-left:-8px;font-size:15px}
+.ctr .pm{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font-size:22px;cursor:pointer}
+.ctr .pm:focus-visible,.ctr input:focus-visible{outline:2px solid var(--hi)}
+.ctr input{width:76px;height:44px;border-radius:12px;border:1px solid var(--line);background:#15231b;color:var(--ink);font:600 18px 'Fraunces',Georgia,serif;text-align:center}
+.coin{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section>
+<h2>Inventaire</h2>
+<div class="sub">Pièces</div>
+<div class="ctr"><span class="nm"><button class="i" data-i="pieces"><span class="coin" style="background:#e0b25c"></span>Pièces d'or (PO)</button></span><button class="pm" data-k="po" data-d="-1" aria-label="Retirer une pièce d'or">−</button><input id="c-po" data-k="po" type="number" inputmode="numeric" min="0" aria-label="Pièces d'or"><button class="pm" data-k="po" data-d="1" aria-label="Ajouter une pièce d'or">+</button></div>
+<div class="ctr"><span class="nm"><button class="i" data-i="pieces"><span class="coin" style="background:#c9ccd1"></span>Pièces d'argent (PA)</button></span><button class="pm" data-k="pa" data-d="-1" aria-label="Retirer une pièce d'argent">−</button><input id="c-pa" data-k="pa" type="number" inputmode="numeric" min="0" aria-label="Pièces d'argent"><button class="pm" data-k="pa" data-d="1" aria-label="Ajouter une pièce d'argent">+</button></div>
+<div class="ctr"><span class="nm"><button class="i" data-i="pieces"><span class="coin" style="background:#c07a4a"></span>Pièces de cuivre (PC)</button></span><button class="pm" data-k="pc" data-d="-1" aria-label="Retirer une pièce de cuivre">−</button><input id="c-pc" data-k="pc" type="number" inputmode="numeric" min="0" aria-label="Pièces de cuivre"><button class="pm" data-k="pc" data-d="1" aria-label="Ajouter une pièce de cuivre">+</button></div>
+<div class="sub">Consommables</div>
+<div class="ctr"><span class="nm"><button class="i" data-i="fleches">Flèches</button></span><button class="pm" data-k="fl" data-d="-1" aria-label="Retirer une flèche">−</button><input id="c-fl" data-k="fl" type="number" inputmode="numeric" min="0" aria-label="Flèches"><button class="pm" data-k="fl" data-d="1" aria-label="Ajouter une flèche">+</button></div>
+<div class="ctr"><span class="nm"><button class="i" data-i="potion">Potion de soins (2d4 + 8)</button></span><button class="pm" data-k="pot" data-d="-1" aria-label="Retirer une potion">−</button><input id="c-pot" data-k="pot" type="number" inputmode="numeric" min="0" aria-label="Potions de soins"><button class="pm" data-k="pot" data-d="1" aria-label="Ajouter une potion">+</button></div>
+<div class="sub">Objet magique harmonisé</div>
+<div class="tags"><button class="i pro" data-i="ecaille">Écaille d'Ankheg</button></div>
+<div class="sub">Équipement</div>
+<div class="tags">
+<button class="i" data-i="arccourt">Arc court</button><button class="i" data-i="cape">Cape feuille d'ombres</button><button class="i" data-i="baguette">Baguette lune</button><button class="i" data-i="carto">Outils de cartographe</button><button class="i" data-i="couchage">Sac de couchage</button><button class="i" data-i="tente">Tente</button>
+</div>
+<p class="note">Les pièces, les flèches et les potions sont enregistrées sur cet appareil.</p>
+</section>
 </div>
 
 <div class="col">
@@ -284,8 +312,23 @@ revel:['Trait d\'Aasimar','Révélation céleste',L(['<b>Action bonus</b> · dur
 ailes:['Révélation céleste','Ailes célestes',`<p>Deux ailes lumineuses ou spectrales : tu gagnes une <b>vitesse de vol de 9 m</b> pendant la minute.</p>`+T('Un moyen de voler en restant Malach, puisque ta Forme sauvage ne vole pas avant le niveau 8.')],
 rayonnement:['Révélation céleste','Rayonnement intérieur',`<p>Tu émets une lumière vive sur 3 m et faible sur 3 m de plus.</p>`+R('À la fin de chacun de tes tours','Chaque créature à 3 m de toi prend 2 dégâts radiants','Attention : alliés compris')],
 voile:['Révélation céleste','Voile nécrotique',`<p>Tes yeux deviennent des puits de ténèbres.</p>`+R('À l\'activation','Chaque créature à 3 m (sauf tes alliés) : JS de Cha DD 9','Échec : effrayée jusqu\'à la fin de ton prochain tour')],
+pieces:['Inventaire','Pièces',`<p>Utilise − et + ou tape directement le nombre.</p>`+R('Conversion','1 PO = 10 PA = 100 PC')],
+fleches:['Munitions','Flèches',`<p>Chaque tir à l'arc utilise une flèche. Retire-en une à chaque tir avec le bouton −.</p>`+T('Après un combat, en prenant 1 minute pour fouiller, tu récupères la moitié des flèches tirées (arrondi en dessous).')],
+potion:['Consommable','Potion de soins',`<p>Boire une potion, ou la faire boire à quelqu'un à côté de toi, prend une <b>action bonus</b>.</p>`+R('À lancer','2d4 + 8 PV récupérés (valeur notée sur ta fiche)')+T('Retire-la avec le bouton − une fois bue.')],
+ecaille:['Objet magique harmonisé','Écaille d\'Ankheg',`<p>Ta fiche ne précise pas ses effets. Demande-les à ton MJ et je les ajouterai ici.</p>`+T('Tu peux être harmonisé avec 3 objets magiques au maximum. Il te reste 2 places.')],
+baguette:['Équipement','Baguette lune',`<p>Notée « Baguette lune » sur ta fiche, sans effet précisé.</p>`+T('Si c\'est ton focaliseur druidique, elle remplace les composantes matérielles de tes sorts, sauf celles qui ont un coût ou qui sont consommées.')],
+carto:['Outils · maîtrisés','Outils de cartographe',`<p>Tu les maîtrises grâce à ton historique de Guide : tu ajoutes ton bonus de maîtrise quand tu t'en sers.</p>`+R('À lancer','Dresser une carte précise : 1d20 + 6 (Sag + maîtrise)')],
+couchage:['Équipement','Sac de couchage',`<p>Pour dormir à la belle étoile pendant un repos long, sans souffrir du sol ou du froid.</p>`],
+tente:['Équipement','Tente',`<p>Un abri pour deux personnes contre la pluie et le vent.</p>`],
 amelio:['Don de niveau 4','Amélioration de caractéristique',`<p>Tu as gagné +1 en Sagesse (17 → 18) et +1 en Constitution (15 → 16).</p>`+L(['Sag 18 : mod. +4, donc DD 14 et attaque +6','Con 16 : mod. +3, donc +1 PV par niveau (+4 PV)'])]
 };
+const KEY='malach-inventaire',DEF={po:57,pa:0,pc:0,fl:20,pot:1};
+let inv={...DEF};try{inv={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(inv))}catch(e){}};
+const show=()=>{for(const k in DEF){const el=document.getElementById('c-'+k);if(el)el.value=inv[k]}};
+show();
+document.addEventListener('click',e=>{const b=e.target.closest('button.pm');if(!b)return;const k=b.dataset.k;inv[k]=Math.max(0,(+inv[k]||0)+(+b.dataset.d));save();show();});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in DEF))return;inv[k]=Math.max(0,Math.floor(+e.target.value||0));save();show();});
 const sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
 let last=null;
 function open(id,btn){const d=I[id];if(!d)return;
