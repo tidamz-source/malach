@@ -311,7 +311,7 @@ const R=(l,...a)=>`<div class="roll"><div class="lbl">${l}</div>${a.map(x=>`<p>$
 const T=t=>`<div class="tipb"><p>${t}</p></div>`;
 const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const I={
-portrait:['Portrait','Malach',`<img src="img/portrait.jpg" alt="Malach, druide aasimar aux yeux lumineux, encapuchonné dans une cape de feuilles, arc et baguette en main, un loup spectral derrière lui" style="width:100%;border-radius:16px;display:block;margin-top:12px">`],
+portrait:['Portrait','Malach',`<img src="img/portrait.jpg" alt="Malach en pied, druide aasimar marqué d’un croissant de lune au front, encapuchonné dans une cape de feuilles, arc et carquois dans le dos, bâton tordu en main, un loup spectral derrière lui" style="width:100%;border-radius:16px;display:block;margin-top:12px">`],
 xp:['Progression','Expérience',`<p>Tu as <b>5 300 XP</b>. Le niveau 5 s'atteint à <b>6 500 XP</b> : il te manque <b>1 200 XP</b>.</p>`+R('Au niveau 5','Maîtrise +3 (au lieu de +2)','Sorts de niveau 3','Feu stellaire passe à 2d8','Formes sauvages : FP max 1 (Lune : niveau ÷ 3)')],
 for:['Caractéristique','Force 10 (+0)',`<p>La puissance physique : soulever, pousser, grimper, nager en force.</p>`+R('À lancer','Test de Force : 1d20 + 0','Athlétisme : 1d20 + 0')+T(`En Forme sauvage, tu prends la Force de l'animal : 17 (+3) en loup ou en ours.`)],
 dex:['Caractéristique','Dextérité 13 (+1)',`<p>Agilité, réflexes et précision. Elle sert à tes attaques d'arc et de cimeterre, à l'initiative et à la discrétion.</p>`+R('À lancer','Initiative : 1d20 + 1','Attaque à l\'arc ou au cimeterre : 1d20 + 3 (Dex + maîtrise)','Discrétion : 1d20 + 3')],
