@@ -34,7 +34,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:20px 24px}
 header .id{flex:1 1 320px;display:flex;align-items:center;gap:18px}
 header h1{margin:0;font-size:clamp(44px,7vw,72px);line-height:1;font-weight:600}
 header p{margin:6px 0 0;color:var(--mute)}
-header .pic{flex:none;width:118px;height:118px;padding:0;border-radius:50%;border:3px solid var(--moss);overflow:hidden}header .pic:hover{border-color:var(--hi)}header .pic img{display:block;width:100%;height:100%;object-fit:cover}
+header .pic{background:none;cursor:pointer;font:inherit;flex:none;width:118px;height:118px;padding:0;border-radius:50%;border:3px solid var(--moss);overflow:hidden}header .pic:hover{border-color:var(--hi)}header .pic img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){header .pic{width:92px;height:92px}}
 .xp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;flex:0 1 240px;width:100%}
 .lbl{font-size:13px;font-weight:600;color:var(--moss);letter-spacing:.04em}
@@ -44,7 +44,7 @@ header .pic{flex:none;width:118px;height:118px;padding:0;border-radius:50%;borde
 <div class="wrap" id="v-fiche">
 <header>
 <div class="id">
-<button class="i pic" data-i="portrait" aria-label="Voir le portrait de Malach"><img src="img/portrait-tete.jpg" alt="" width="118" height="118"></button>
+<button class="pic" aria-label="Voir l'illustration de Malach en plein écran"><img src="img/portrait-tete.jpg" alt="" width="118" height="118"></button>
 <div><h1>Malach</h1><p>Aasimar · Druide du Cercle de la Lune · Niveau 4 · Guide</p></div>
 </div>
 <button class="i xp" data-i="xp"><div class="lbl">Expérience</div><div class="num" style="font-size:30px;font-weight:600">5 300 XP</div><div class="bar"><b style="width:82%"></b></div><div style="font-size:13px;color:var(--mute)">niveau 5 à 6 500</div></button>
@@ -280,6 +280,14 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <button data-v="notes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Notes</button>
 </nav>
 <style>
+#lb{position:fixed;inset:0;z-index:40;background:#fff;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);opacity:0;pointer-events:none;transition:opacity .2s}
+#lb.open{opacity:1;pointer-events:auto}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+#lbx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:48px;height:48px;border-radius:24px;border:0;background:#15231b;color:#ece6d3;font-size:26px;cursor:pointer}
+#lbx:focus-visible{outline:2px solid var(--hi)}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Illustration de Malach" aria-hidden="true"><img alt="Malach en pied, druide aasimar marqué d’un croissant de lune au front, encapuchonné dans une cape de feuilles, arc et carquois dans le dos, bâton tordu en main, un loup spectral derrière lui"><button id="lbx" aria-label="Fermer l'illustration">×</button></div>
+<style>
 #veil{z-index:20;position:fixed;inset:0;background:rgba(6,12,9,.55);opacity:0;pointer-events:none;transition:opacity .2s}
 @media(max-width:640px){#veil.open{opacity:1;pointer-events:auto}}
 #sheet{z-index:30;position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1a2a21;border-left:1px solid var(--line);padding:calc(22px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) 24px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
@@ -396,6 +404,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.con
 }
 </script>
 <script>
+{
+const lb=document.getElementById('lb'),pic=document.querySelector('header .pic');
+const lopen=()=>{const im=lb.querySelector('img');if(!im.getAttribute('src'))im.src='img/portrait.jpg';lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.getElementById('lbx').focus();};
+const lclose=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');pic.focus();};
+pic.addEventListener('click',lopen);lb.addEventListener('click',lclose);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))lclose();});
+}
 {
 const NK='malach-notes';let notes=[];try{notes=JSON.parse(localStorage.getItem(NK)||'[]')}catch(e){}
 const nsave=()=>{try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){}};
