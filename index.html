@@ -134,6 +134,7 @@ header .pic{background:none;cursor:pointer;font:inherit;flex:none;width:118px;he
 @media(max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.boxes .k{font-size:.68rem;letter-spacing:.02em}}
 .tcell{background:var(--deep);border-radius:14px;padding:10px 12px}
+.thelp{font-size:.8rem;color:var(--soft);margin:-2px 0 6px;line-height:1.35}
 .tl{font-size:.8rem;font-weight:600;color:var(--hi);letter-spacing:.03em;margin-bottom:6px}
 .prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}
 .prow .pl{font-size:.75rem;color:var(--mute);width:38px;flex:none}
@@ -158,8 +159,8 @@ header .pic{background:none;cursor:pointer;font:inherit;flex:none;width:118px;he
 <div class="ctr"><span class="nm"><button class="i" data-i="tmphp">PV temporaires</button></span><button class="pm" data-k="tmp" data-d="-1" aria-label="Retirer 1 PV temporaire">−</button><input id="c-tmp" data-k="tmp" type="number" inputmode="numeric" min="0" aria-label="PV temporaires"><button class="pm" data-k="tmp" data-d="1" aria-label="Ajouter 1 PV temporaire">+</button></div>
 <button class="btn main" id="hpdelta" style="justify-content:center;min-height:48px">Dégâts ou soins…</button>
 <div class="tgrid">
-<div class="tcell"><div class="tl">Emplacements de sorts</div><div id="slotpips"></div></div>
-<div class="tcell"><div class="tl">Formes sauvages</div><div id="wspips"></div></div>
+<div class="tcell"><div class="tl">Emplacements de sorts</div><div class="thelp">Touche une pastille quand tu lances un sort de ce niveau. Les sorts mineurs sont gratuits.</div><div id="slotpips"></div></div>
+<div class="tcell"><div class="tl">Formes sauvages</div><div class="thelp">Touche une pastille quand tu te transformes : tes PV temporaires sont ajoutés tout seuls.</div><div id="wspips"></div></div>
 </div>
 <div class="trow2"><button class="tog" id="inspi" aria-pressed="true"><span class="dot"></span>Inspiration héroïque</button><button class="tog" id="conc" aria-pressed="false"><span class="dot"></span><span id="conct">Concentration : aucune</span></button></div>
 <div class="rest"><button class="btn" id="rshort">Repos court</button><button class="btn" id="rlong">Repos long</button></div>
@@ -890,7 +891,7 @@ function renderTrack(M){
   I.tmphp=['Points de vie','PV temporaires',`<p>Une réserve qui absorbe les dégâts avant tes vrais PV. Elle ne s'additionne pas : si tu en regagnes, garde le plus grand total.</p>`+R('Sources',`Forme sauvage : ${M.thp} PV temporaires à chaque transformation`)];
 }
 document.getElementById('slotpips').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;const M=model(P,P.lvl),i=+b.dataset.sl,n=M.slots[i],u=Math.min(n,S.sl[i]||0);S.sl[i]=(+b.dataset.j<n-u)?u+1:Math.max(0,u-1);ssave();renderTrack(M);document.querySelector(`#slotpips [data-sl="${i}"][data-j="${b.dataset.j}"]`)?.focus();});
-document.getElementById('wspips').addEventListener('click',e=>{const b=e.target.closest('[data-ws]');if(!b)return;const M=model(P,P.lvl),n=M.wsu,u=Math.min(n,S.ws||0);const spend=+b.dataset.ws<n-u;S.ws=spend?u+1:Math.max(0,u-1);ssave();renderTrack(M);if(spend&&window.fx)fx.pulse(document.getElementById('wspips'),`+${M.thp} PV temp.`,true);document.querySelector(`#wspips [data-ws="${b.dataset.ws}"]`)?.focus();});
+document.getElementById('wspips').addEventListener('click',e=>{const b=e.target.closest('[data-ws]');if(!b)return;const M=model(P,P.lvl),n=M.wsu,u=Math.min(n,S.ws||0);const spend=+b.dataset.ws<n-u;S.ws=spend?u+1:Math.max(0,u-1);if(spend){inv.tmp=Math.max(inv.tmp||0,M.thp);save();show();}ssave();renderTrack(M);if(spend&&window.fx){fx.pulse(document.querySelector('#suivi .hpbig'),`${M.thp} PV temp.`);fx.pulse(document.getElementById('c-tmp'),null,true);}document.querySelector(`#wspips [data-ws="${b.dataset.ws}"]`)?.focus();});
 document.getElementById('inspi').addEventListener('click',()=>{S.inspi=!S.inspi;ssave();renderTrack(model(P,P.lvl));});
 document.getElementById('conc').addEventListener('click',e=>open('conc',e.currentTarget));
 document.getElementById('hpdelta').addEventListener('click',e=>{open('hpd',e.currentTarget);setTimeout(()=>document.getElementById('hpv')?.focus(),60);});
